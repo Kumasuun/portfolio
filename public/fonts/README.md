@@ -1,0 +1,1 @@
+Place the supplied, licensed Jalsora Demo WOFF2 here as JalsoraDemo.woff2, then enable the prepared @font-face in app/globals.css. No unofficial font has been downloaded. Space Grotesk is loaded through next/font/google.

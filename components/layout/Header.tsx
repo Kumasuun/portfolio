@@ -1,0 +1,3 @@
+import { portfolio } from '@/data/portfolio';
+import { Action } from '@/components/ui/Action';
+export function Header() { return <header className="header container"><nav aria-label="Main navigation"><a href="#home">Home</a><a href="#about">About</a></nav><a className="signature" href="#home">Kimberly Ukura</a><div className="header-actions"><Action href={portfolio.resumeUrl} className="resume"><span aria-hidden="true">＋</span> Resume</Action><Action href={portfolio.email ? `mailto:${portfolio.email}` : null} className="button"><span aria-hidden="true">＋</span> Contact me</Action></div></header>; }

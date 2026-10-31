@@ -1,0 +1,11 @@
+:root {
+ --color-background: #FFFFFF;
+ --color-text-primary: #431600;
+ --color-footer-background: #331101;
+ --color-surface-peach: #FCD8C0;
+ --color-surface-grey: #F1F0F0;
+ --color-accent-primary: #E75704;
+ --color-accent-secondary: #E75E04;
+ --color-text-inverse: #FFFFFF;
+ --content-width: 1200px;
+}
