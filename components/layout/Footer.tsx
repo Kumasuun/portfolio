@@ -1,3 +1,23 @@
-import { portfolio } from '@/data/portfolio';
-import { Action } from '@/components/ui/Action';
-export function Footer() {return <footer className="footer"><div className="container"><div className="footer-top"><nav aria-label="Footer navigation"><a href="#home">Home</a><a href="#about">About</a><Action href={portfolio.resumeUrl}>Resume</Action></nav><Action href={portfolio.linkedInUrl} className="linkedin" pendingLabel="LinkedIn URL pending"><span aria-label="LinkedIn">in</span></Action></div><div className="availability"><p>Available for <strong>full-time Product Design</strong> roles.</p><Action href={portfolio.email ? `mailto:${portfolio.email}` : null} className="email-button"><span aria-hidden="true">♧</span> Send an email</Action></div><div className="footer-wordmark" aria-label="Kimberly">KIMBERLY</div></div></footer>;}
+import Image from 'next/image';
+import { OptionalLink } from '@/components/ui/OptionalLink';
+import { site } from '@/data/portfolio';
+
+export function Footer() {
+  return (
+    <footer id="contact" className="site-footer">
+      <div className="footer-top">
+        <p>{site.availability}</p>
+        <a className="footer-cta" href={`mailto:${site.email}`}>Get in touch</a>
+      </div>
+      <Image className="wordmark" src="/images/kimberly-wordmark.svg" alt="Kimberly" width={1287} height={270} unoptimized />
+      <div className="footer-bottom">
+        <p>© 2026 {site.name}</p>
+        <p className="footer-links">
+          <OptionalLink href={site.linkedInUrl}>LinkedIn</OptionalLink>
+          <span aria-hidden="true">·</span>
+          <OptionalLink href={site.behanceUrl}>Behance</OptionalLink>
+        </p>
+      </div>
+    </footer>
+  );
+}

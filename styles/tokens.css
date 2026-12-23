@@ -1,11 +1,19 @@
+/* Colours, type and spacing taken from the Figma file "UX Portfolio – Kimberly Ukura". */
 :root {
- --color-background: #FFFFFF;
- --color-text-primary: #431600;
- --color-footer-background: #331101;
- --color-surface-peach: #FCD8C0;
- --color-surface-grey: #F1F0F0;
- --color-accent-primary: #E75704;
- --color-accent-secondary: #E75E04;
- --color-text-inverse: #FFFFFF;
- --content-width: 1200px;
+  --color-paper: #f2f1ec;        /* page background */
+  --color-surface: #ffffff;      /* About, Tools */
+  --color-ink: #121212;          /* headings, main text */
+  --color-ink-soft: #33332e;     /* project descriptions */
+  --color-ink-meta: #4d4d47;     /* project role and status */
+  --color-muted: #6b6b66;        /* labels, secondary text */
+  --color-outcome: #5c4d03;      /* project results */
+  --color-line: #d1cfc4;         /* dividers */
+  --color-hover: #e3e0d6;        /* nav hover, thumbnail background */
+  --color-footer: #171717;
+  --color-footer-muted: #9e9e99;
+
+  --gutter: 64px;
+  --section-y: 96px;
+  --header-height: 76px;
+  --radius-image: 12px;
 }

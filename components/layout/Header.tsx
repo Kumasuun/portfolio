@@ -1,3 +1,32 @@
-import { portfolio } from '@/data/portfolio';
-import { Action } from '@/components/ui/Action';
-export function Header() { return <header className="header container"><nav aria-label="Main navigation"><a href="#home">Home</a><a href="#about">About</a></nav><a className="signature" href="#home">Kimberly Ukura</a><div className="header-actions"><Action href={portfolio.resumeUrl} className="resume"><span aria-hidden="true">＋</span> Resume</Action><Action href={portfolio.email ? `mailto:${portfolio.email}` : null} className="button"><span aria-hidden="true">＋</span> Contact me</Action></div></header>; }
+'use client';
+
+import { useState } from 'react';
+import { CopyEmailButton } from '@/components/ui/CopyEmailButton';
+import { OptionalLink } from '@/components/ui/OptionalLink';
+import { site } from '@/data/portfolio';
+
+export function Header() {
+  const [open, setOpen] = useState(false);
+  const close = () => setOpen(false);
+
+  return (
+    <header className="site-header">
+      <a className="site-name" href="#top" onClick={close}>{site.name}</a>
+      <button
+        type="button"
+        className="menu-button"
+        aria-expanded={open}
+        aria-controls="site-nav"
+        onClick={() => setOpen(!open)}
+      >
+        {open ? 'Close' : 'Menu'}
+      </button>
+      <nav id="site-nav" className="site-nav" data-open={open} aria-label="Main">
+        <a className="nav-link" href="#work" onClick={close}>Work</a>
+        <a className="nav-link" href="#about" onClick={close}>About</a>
+        <OptionalLink className="nav-link" href={site.resumeUrl}>Resume</OptionalLink>
+        <CopyEmailButton email={site.email} />
+      </nav>
+    </header>
+  );
+}

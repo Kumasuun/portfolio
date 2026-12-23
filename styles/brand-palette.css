@@ -1,7 +1,0 @@
-/* Reserved for future brand extensions. Intentionally not imported into the homepage. */
-:root {
- --brand-orange-100: #FCD8C0; --brand-orange-200: #F7A169; --brand-orange-300: #F4843C; --brand-orange-400: #E75E04; --brand-orange-500: #AD4402; --brand-orange-600: #762C01; --brand-orange-700: #431600;
- --brand-yellow-100: #FFF1B2; --brand-yellow-200: #E7D004; --brand-yellow-300: #BCA903; --brand-yellow-400: #928301; --brand-yellow-500: #6B5F01; --brand-yellow-600: #453E00; --brand-yellow-700: #241F00;
- --brand-red-100: #FFDFDF; --brand-red-200: #FFA7A8; --brand-red-300: #FE6468; --brand-red-400: #E7041B; --brand-red-500: #A50210; --brand-red-600: #680106; --brand-red-700: #2F0001;
- --brand-neutral-100: #F1F0F0; --brand-neutral-200: #D9D6D5; --brand-neutral-300: #B5ADAC; --brand-neutral-400: #918785; --brand-neutral-500: #6B6462; --brand-neutral-600: #484241; --brand-neutral-700: #272323;
-}

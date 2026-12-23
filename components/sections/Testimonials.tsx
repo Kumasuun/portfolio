@@ -1,8 +1,0 @@
-'use client';
-import { useState } from 'react';
-import Image from 'next/image';
-import type { Testimonial } from '@/data/portfolio';
-export function Testimonials({items}: {items: Testimonial[]}) {
- const [index, setIndex] = useState(0); const current = items[index]; const multiple = items.length > 1;
- return <section className="testimonials" aria-labelledby="testimonial-heading"><div className="container"><h2 id="testimonial-heading">Here is what <span>everyone</span> has<br className="desktop-break"/> to say</h2><div className="testimonial-panels"><div className="testimonial-media">{current?.image && <Image src={current.image} alt="" fill sizes="42vw" />}</div><div className="testimonial-content"><button className="previous" aria-label="Previous testimonial" disabled={!multiple} onClick={() => setIndex((index - 1 + items.length) % items.length)}>‹</button><div className="quote-content" aria-live="polite"><blockquote>{current?.quote ?? 'Testimonial copy to be supplied.'}</blockquote><div className="pagination" aria-label="Testimonial pagination">{items.length ? items.map((item, i) => <button key={item.id} aria-label={`Show testimonial ${i+1}`} aria-current={i === index ? 'true' : undefined} onClick={() => setIndex(i)}/>) : <span className="pending-dot"/>}</div><p className="author">{current?.author ?? 'Name to be supplied'}</p>{current?.profileUrl ? <a className="profile" href={current.profileUrl}>LinkedIn</a> : <span className="profile">Profile link pending</span>}</div><button className="next" aria-label="Next testimonial" disabled={!multiple} onClick={() => setIndex((index + 1) % items.length)}>›</button></div></div></div></section>;
-}
