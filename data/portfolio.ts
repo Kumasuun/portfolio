@@ -44,7 +44,7 @@ export const projects: Project[] = [
     ],
     image: '/images/project-testamy.webp',
     imageAlt: 'Testamy candidate dashboard showing applications, assessments and upcoming interviews',
-    href: null,
+    href: '/work/testamy',
   },
   {
     id: 'bias-detection',
@@ -60,7 +60,7 @@ export const projects: Project[] = [
     ],
     image: '/images/project-bias-detection.webp',
     imageAlt: 'Job advert editor highlighting biased words, with a fairness score and suggested replacements',
-    href: null,
+    href: '/work/bias-detection',
   },
   {
     id: 'heineken',
@@ -76,7 +76,7 @@ export const projects: Project[] = [
     ],
     image: '/images/project-heineken.webp',
     imageAlt: 'Dark dashboard showing machine alerts, upcoming maintenance and plant health for a Heineken site',
-    href: null,
+    href: '/work/heineken',
   },
 ];
 

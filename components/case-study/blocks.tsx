@@ -1,0 +1,134 @@
+import Image from 'next/image';
+import type { ReactNode } from 'react';
+import { images, type ImageName } from '@/content/images';
+
+/** Building blocks shared by every case study, so all three pages stay visually consistent. */
+
+export function Section({ id, title, intro, compact, wide, children }: {
+  id: string; title: string; intro?: string; compact?: boolean; wide?: boolean; children?: ReactNode;
+}) {
+  return (
+    <section id={id} className={compact ? 'cs-section is-compact' : 'cs-section'}>
+      <h2 className={wide ? 'is-wide' : undefined}>{title}</h2>
+      {intro && <p className="cs-intro">{intro}</p>}
+      {children}
+    </section>
+  );
+}
+
+export function Decision({ id, eyebrow, title, divided, children }: {
+  id?: string; eyebrow: string; title: string; divided?: boolean; children: ReactNode;
+}) {
+  return (
+    <article id={id} className={divided ? 'cs-decision is-divided' : 'cs-decision'}>
+      <header>
+        <p className="label">{eyebrow}</p>
+        <h3>{title}</h3>
+      </header>
+      {children}
+    </article>
+  );
+}
+
+/** `scroll` lets wide diagrams scroll sideways on phones instead of shrinking until unreadable. */
+export function Figure({ image, alt, caption, scroll, sizes = '(max-width: 1099px) 100vw, 1032px' }: {
+  image: ImageName; alt: string; caption?: string; scroll?: boolean; sizes?: string;
+}) {
+  const [src, width, height] = images[image];
+  const picture = <Image src={src} alt={alt} width={width} height={height} sizes={sizes} />;
+  return (
+    <figure className="cs-figure">
+      {scroll ? <div className="cs-scroll" tabIndex={0} role="group" aria-label={`${alt} (scrolls sideways)`}>{picture}</div> : picture}
+      {caption && <figcaption>{caption}</figcaption>}
+    </figure>
+  );
+}
+
+/** Shows the still from Figma until a `video` file is added, then plays the recording on a loop. */
+export function Recording({ poster, alt, caption, video }: {
+  poster: ImageName; alt: string; caption: string; video?: string;
+}) {
+  if (!video) return <Figure image={poster} alt={alt} caption={caption} />;
+  const [src, width, height] = images[poster];
+  return (
+    <figure className="cs-figure">
+      <video src={video} poster={src} width={width} height={height} aria-label={alt} autoPlay muted loop playsInline controls />
+      <figcaption>{caption}</figcaption>
+    </figure>
+  );
+}
+
+export function Metrics({ items, columns = 3 }: {
+  items: { label?: string; value: string; text: string }[]; columns?: 3 | 4;
+}) {
+  return (
+    <ul className="cs-metrics" data-columns={columns}>
+      {items.map((item) => (
+        <li key={item.text}>
+          {item.label && <p className="label">{item.label}</p>}
+          <p className="cs-metric-value">{item.value}</p>
+          <p className="cs-small">{item.text}</p>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function Facts({ items, columns = 3, lined = true }: {
+  items: [label: string, value: string][]; columns?: 3 | 4; lined?: boolean;
+}) {
+  return (
+    <dl className={lined ? 'cs-facts is-lined' : 'cs-facts'} data-columns={columns}>
+      {items.map(([label, value]) => (
+        <div key={label}><dt className="label">{label}</dt><dd>{value}</dd></div>
+      ))}
+    </dl>
+  );
+}
+
+/** Label on the left, text on the right. */
+export function Row({ label, large, children }: { label: string; large?: boolean; children: ReactNode }) {
+  return (
+    <div className={large ? 'cs-row is-large' : 'cs-row'}>
+      <p className="label">{label}</p>
+      <div>{children}</div>
+    </div>
+  );
+}
+
+export function Labelled({ label, children }: { label: string; children: ReactNode }) {
+  return <div className="cs-labelled"><p className="label">{label}</p><p>{children}</p></div>;
+}
+
+export function Reasoning({ problem, judgement }: { problem: ReactNode; judgement: ReactNode }) {
+  return (
+    <div className="cs-reasoning">
+      <Labelled label="The problem">{problem}</Labelled>
+      <Labelled label="My judgement">{judgement}</Labelled>
+    </div>
+  );
+}
+
+export function Outcome({ label = 'Outcome', value, huge, children }: {
+  label?: string; value?: string; huge?: boolean; children: ReactNode;
+}) {
+  return (
+    <div className="cs-outcome">
+      <p className="label">{label}</p>
+      {value && <p className={huge ? 'cs-outcome-value is-huge' : 'cs-outcome-value'}>{value}</p>}
+      <p className={value ? 'cs-outcome-text' : 'cs-outcome-statement'}>{children}</p>
+    </div>
+  );
+}
+
+/** Side-by-side layouts. They stack on tablet and mobile. */
+export function Columns({ layout, children }: {
+  layout: 'pair' | 'halves' | 'thirds' | 'text-outcome' | 'visual-text' | 'text-visual' | 'steps';
+  children: ReactNode;
+}) {
+  return <div className={`cs-columns is-${layout}`}>{children}</div>;
+}
+
+export function Note({ title, text, emphasis }: { title: string; text: string; emphasis?: boolean }) {
+  return <div className={emphasis ? 'cs-note is-emphasis' : 'cs-note'}><h4>{title}</h4><p>{text}</p></div>;
+}

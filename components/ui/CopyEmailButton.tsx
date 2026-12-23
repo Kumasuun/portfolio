@@ -8,7 +8,7 @@ export function CopyEmailButton({ email }: { email: string }) {
 
   useEffect(() => {
     if (!copied) return;
-    const timer = setTimeout(() => setCopied(false), 2000);
+    const timer = setTimeout(() => setCopied(false), 2200);
     return () => clearTimeout(timer);
   }, [copied]);
 

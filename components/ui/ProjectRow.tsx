@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import type { Project } from '@/data/portfolio';
 
 export function ProjectRow({ project }: { project: Project }) {
@@ -21,9 +22,9 @@ export function ProjectRow({ project }: { project: Project }) {
           {project.outcomes.map((outcome) => <li key={outcome}>{outcome}</li>)}
         </ul>
         {project.href ? (
-          <a className="project-link" href={project.href}>
+          <Link className="project-link" href={project.href} aria-label={`View case study: ${project.headline.join(" ")}`}>
             View case study <span aria-hidden="true">↗</span>
-          </a>
+          </Link>
         ) : (
           <p className="project-link is-pending">Case study coming soon</p>
         )}

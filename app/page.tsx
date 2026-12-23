@@ -15,9 +15,9 @@ export default function Home() {
       <main id="main">
         <Hero />
         <Work />
+        <Tools />
         <About />
         <Testimonial />
-        <Tools />
         <BeyondTheWork />
       </main>
       <Footer />
