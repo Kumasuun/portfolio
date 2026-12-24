@@ -76,9 +76,14 @@ a.project-link::after { content: ''; position: absolute; inset: 0; border-radius
 .testimonial blockquote { display: grid; gap: 38px; font-size: 28px; line-height: 38px; }
 .testimonial figcaption { margin-top: 32px; color: var(--color-muted); font-size: 16px; line-height: 20px; }
 
-/* Tools */
-.tools { padding: 32px var(--gutter); background: var(--color-surface); }
-.tools ul { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; margin-top: 20px; }
+/* Tools: scrolls left in a loop, pauses on hover */
+.tools { overflow: hidden; padding: 32px 0; background: var(--color-surface); }
+.tools .label { padding: 0 var(--gutter); }
+.tools-track { display: flex; width: max-content; margin-top: 20px; animation: scroll-tools 40s linear infinite; }
+.tools-track:hover { animation-play-state: paused; }
+.tools ul { display: flex; flex: none; justify-content: space-around; min-width: 100vw; }
+.tools li { flex: none; padding: 0 36px; }
+@keyframes scroll-tools { to { transform: translateX(-50%); } }
 
 /* Beyond the work */
 .beyond { padding: var(--section-y) var(--gutter); }
@@ -132,7 +137,6 @@ a.project-link::after { content: ''; position: absolute; inset: 0; border-radius
   .project-description, .project-outcomes { font-size: 16px; line-height: 25px; }
   .about-intro h2 { font-size: 34px; line-height: 40px; }
   .testimonial blockquote { gap: 24px; font-size: 20px; line-height: 30px; }
-  .tools ul { display: grid; grid-template-columns: repeat(4, 1fr); justify-items: center; }
   .event-grid { grid-template-columns: 1fr; gap: 32px; }
   .event-grid figcaption { margin-top: 12px; }
   .site-footer { padding-block: 56px 32px; }
@@ -143,4 +147,7 @@ a.project-link::after { content: ''; position: absolute; inset: 0; border-radius
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; animation: none !important; }
+  .tools-track { width: auto; }
+  .tools-track ul[aria-hidden] { display: none; }
+  .tools ul { flex: 1; flex-wrap: wrap; min-width: 0; gap: 24px 0; }
 }
