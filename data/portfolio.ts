@@ -41,7 +41,7 @@ export const projects: Project[] = [
     description:
       'I designed the candidate side of an AI interview platform, including how it recovers from failure.',
     outcomes: [
-      { figure: '20,000+', text: 'candidates signed up in 3 months' },
+      { figure: '20,000+', text: 'candidates signed up in 6 months' },
       { figure: '15% → 0%', text: 'of candidates accidentally signing up as employers.' },
     ],
     image: '/images/project-testamy.webp',
