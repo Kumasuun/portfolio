@@ -113,10 +113,10 @@ export const tools = [
 ];
 
 export const events = [
-  { image: '/images/event-natter-talk-2x.webp', caption: 'Sharing reflections on communication at the Natter UX event', alt: 'Kimberly speaking in front of a wall of handwritten speech-bubble notes' },
-  { image: '/images/event-women-in-tech-panel-2x.webp', caption: 'Moderating the Women in Tech panel at UoGM', alt: 'Kimberly holding a microphone, seated with a row of panellists' },
+  { image: '/images/event-natter-talk-v3.webp', caption: 'Sharing reflections on communication at the Natter UX event', alt: 'Kimberly speaking in front of a wall of handwritten speech-bubble notes' },
+  { image: '/images/event-women-in-tech-panel-v3.webp', caption: 'Moderating the Women in Tech panel at UoGM', alt: 'Kimberly holding a microphone, seated with a row of panellists' },
   { image: '/images/event-ieee-recognition-2x.webp', caption: 'Receiving IEEE Women in Engineering recognition', alt: 'Kimberly holding a certificate beside the presenter, in front of a stage' },
-  { image: '/images/event-natter-prototype-2x.webp', caption: 'Testing a prototype at Natter UX event', alt: 'Kimberly at a laptop, laughing with another attendee during a prototype test' },
-  { image: '/images/event-northern-ux.webp', caption: 'Opening the Northern UX Manchester event', alt: 'Kimberly at a lectern in a green NUX T-shirt, beside a welcome slide' },
-  { image: '/images/event-ieee-ai-2x.webp', caption: 'Volunteering at an IEEE AI event', alt: 'Back of a T-shirt reading “Let’s Shape the Future of AI Together!”' },
+  { image: '/images/event-natter-prototype-v3.webp', caption: 'Testing a prototype at Natter UX event', alt: 'Kimberly at a laptop, laughing with another attendee during a prototype test' },
+  { image: '/images/event-northern-ux-v3.webp', caption: 'Opening the Northern UX Manchester event', alt: 'Kimberly at a lectern in a green NUX T-shirt, beside a welcome slide' },
+  { image: '/images/event-ieee-ai-v3.webp', caption: 'Volunteering at an IEEE AI event', alt: 'Back of a T-shirt reading “Let’s Shape the Future of AI Together!”' },
 ];
