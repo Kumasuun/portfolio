@@ -4,13 +4,14 @@ import { images, type ImageName } from '@/content/images';
 
 /** Building blocks shared by every case study, so all three pages stay visually consistent. */
 
-export function Section({ id, title, intro, compact, wide, children }: {
-  id: string; title: string; intro?: string; compact?: boolean; wide?: boolean; children?: ReactNode;
+export function Section({ id, title, intro, lead, compact, wide, children }: {
+  id: string; title: string; intro?: string; lead?: string; compact?: boolean; wide?: boolean; children?: ReactNode;
 }) {
   return (
     <section id={id} className={compact ? 'cs-section is-compact' : 'cs-section'}>
       <h2 className={wide ? 'is-wide' : undefined}>{title}</h2>
       {intro && <p className="cs-intro">{intro}</p>}
+      {lead && <p className="cs-section-lead">{lead}</p>}
       {children}
     </section>
   );
@@ -100,9 +101,9 @@ export function Labelled({ label, children }: { label: string; children: ReactNo
   return <div className="cs-labelled"><p className="label">{label}</p><p>{children}</p></div>;
 }
 
-export function Reasoning({ problem, judgement }: { problem: ReactNode; judgement: ReactNode }) {
+export function Reasoning({ problem, judgement, wide }: { problem: ReactNode; judgement: ReactNode; wide?: boolean }) {
   return (
-    <div className="cs-reasoning">
+    <div className={wide ? 'cs-reasoning is-wide' : 'cs-reasoning'}>
       <Labelled label="The problem">{problem}</Labelled>
       <Labelled label="My judgement">{judgement}</Labelled>
     </div>
@@ -131,4 +132,13 @@ export function Columns({ layout, children }: {
 
 export function Note({ title, text, emphasis }: { title: string; text: string; emphasis?: boolean }) {
   return <div className={emphasis ? 'cs-note is-emphasis' : 'cs-note'}><h4>{title}</h4><p>{text}</p></div>;
+}
+
+/** Rows separated by lines, with the label on the left. */
+export function LinedRows({ rows }: { rows: [label: string, text: string][] }) {
+  return (
+    <div className="cs-lined-rows">
+      {rows.map(([label, text]) => <Row key={label} label={label}><p>{text}</p></Row>)}
+    </div>
+  );
 }

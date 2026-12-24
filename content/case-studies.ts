@@ -18,7 +18,7 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: 'testamy',
     title: 'Building candidate trust in AI-powered recruitment',
-    description: 'Leading the design of an AI recruitment platform that balances hiring efficiency with candidate trust, transparency and control.',
+    description: 'Led the design of an AI recruitment platform that balances hiring efficiency with candidate trust, transparency and control.',
     Content: Testamy,
     contents: [
       { id: 'overview', label: 'Overview' },
@@ -30,7 +30,6 @@ export const caseStudies: CaseStudy[] = [
         { id: 'value', label: 'Value beyond the application' },
       ] },
       { id: 'experience', label: 'Product experience' },
-      { id: 'impact', label: 'Impact' },
       { id: 'reflection', label: 'Reflection' },
     ],
   },
@@ -57,7 +56,7 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: 'heineken',
     title: 'Helping engineers prevent unplanned production downtime',
-    description: 'A condition-based monitoring dashboard concept that helps engineers identify equipment risks and prioritise maintenance.',
+    description: 'How predictive maintenance systems could communicate risk, make uncertainty visible and support engineering judgement under pressure.',
     Content: Heineken,
     contents: [
       { id: 'overview', label: 'Overview' },
@@ -68,6 +67,7 @@ export const caseStudies: CaseStudy[] = [
         { id: 'understanding', label: 'Understanding, not warnings' },
         { id: 'action', label: 'From monitoring to action' },
       ] },
+      { id: 'oversight', label: 'Human oversight' },
       { id: 'experience', label: 'Product experience' },
       { id: 'impact', label: 'Impact' },
       { id: 'reflection', label: 'Reflection' },

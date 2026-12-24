@@ -63,7 +63,7 @@ a.project-link::after { content: ''; position: absolute; inset: 0; border-radius
 .project-link.is-pending { color: var(--color-muted); }
 
 /* About */
-.about { display: grid; grid-template-columns: 640fr 560fr; gap: 112px; padding: var(--section-y) var(--gutter); }
+.about { display: grid; grid-template-columns: 640fr 560fr; gap: 112px; padding: var(--section-y) var(--gutter); border-top: 1px solid var(--color-line); }
 .about-intro h2 { margin-top: 24px; font-size: 44px; font-weight: 500; line-height: 50px; }
 .about-intro h2 + p { max-width: 600px; margin-top: 24px; color: var(--color-muted); font-size: 17px; line-height: 26px; }
 .experience ol { margin-top: 16px; }
@@ -77,7 +77,7 @@ a.project-link::after { content: ''; position: absolute; inset: 0; border-radius
 .testimonial figcaption { margin-top: 32px; color: var(--color-muted); font-size: 16px; line-height: 20px; }
 
 /* Tools */
-.tools { padding: 32px var(--gutter); background: var(--color-surface); border-block: 1px solid var(--color-line); }
+.tools { padding: 32px var(--gutter); background: var(--color-surface); }
 .tools ul { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; margin-top: 20px; }
 
 /* Beyond the work */

@@ -22,7 +22,6 @@ Then open http://localhost:3000. Before publishing, run `npm run lint`, `npm run
 ## Still needed
 
 - Resume link (`site.resumeUrl`)
-- LinkedIn link (`site.linkedInUrl`)
-- The three prototype recordings. Put each file in `public/videos/` and add `video="/videos/name.mp4"` to its `Recording`.
+- The Testamy and bias detection prototype recordings. Put each file in `public/videos/` and add `video="/videos/name.mp4"` to its `Recording`.
 
 Space Grotesk is included in the project under the SIL Open Font License (`app/fonts/OFL.txt`).

@@ -24,7 +24,7 @@ export const site = {
   ],
   email: 'taciakimberly001@gmail.com',
   resumeUrl: null as string | null,
-  linkedInUrl: null as string | null,
+  linkedInUrl: 'https://www.linkedin.com/in/kimberly-ukura/',
   behanceUrl: 'https://www.behance.net/kumasuun',
   availability: 'Open to UX and product design roles, remote or hybrid.',
 };

@@ -6,11 +6,11 @@ export function Testamy() {
       <section id="overview" className="cs-overview">
         <p className="label">Case study · Testamy</p>
         <h1>Making AI-powered hiring more human.</h1>
-        <p className="cs-lead">Leading the design of an AI recruitment platform that balances hiring efficiency with candidate trust, transparency and control.</p>
+        <p className="cs-lead is-full">Led the design of an AI recruitment platform that balances hiring efficiency with candidate trust, transparency and control.</p>
         <div className="cs-metrics-block">
           <p className="label">Headline impact</p>
           <Metrics items={[
-            { value: '20,000+', text: 'candidate signups' },
+            { value: '20,000+', text: 'candidate signups in the first 6 months' },
             { value: '300', text: 'candidate payments in the first month' },
             { value: '0%', text: 'wrong-account signups during a reported 60-day period' },
           ]} />
@@ -39,33 +39,34 @@ export function Testamy() {
           <p>As lead designer, I shaped product direction, authored requirements and led discovery, design and iteration through to delivery.</p>
         </Row>
         <Row label="How we learned">
-          <p>Usability testing, interviews, surveys, contextual product feedback and support enquiries informed continuous product improvements.</p>
+          <p>Usability testing, interviews, surveys, and support enquiries informed continuous product improvements.</p>
         </Row>
       </Section>
 
       <Section id="decisions" title="Four decisions that shaped the product" intro="The problem, my judgement, and the outcome.">
         <div className="cs-decisions">
-          <Decision id="intent" eyebrow="Decision 01" title="When internal logic didn’t match candidate behaviour.">
+          <Decision id="intent" eyebrow="Decision 01" title="Internal logic didn’t match candidate behaviour.">
             <Columns layout="pair">
               <Figure image="testamy/signup-before" alt="Original sign-up asking people to choose between job applicant and employer" caption="Before: one entry point for everyone." sizes="(max-width: 599px) 100vw, 508px" />
               <Figure image="testamy/signup-after" alt="New candidate sign-up with a link to switch to employer" caption="After: separate candidate and employer journeys." sizes="(max-width: 599px) 100vw, 508px" />
             </Columns>
             <Reasoning
+              wide
               problem="Candidates were registering as employers by mistake, and support categories were read differently from how the business intended."
               judgement="I separated the candidate and employer journeys and organised support categories around what users were trying to do, not internal classifications."
             />
-            <Outcome value="15% → 0%">Wrong-account signups after separating the journeys.</Outcome>
+            <Outcome value="15% → 0%">Wrong-account signups after separating the journeys, in the 3 months post-update.</Outcome>
           </Decision>
 
-          <Decision id="ai-assists" eyebrow="Decision 02" title="When AI’s attempt to help became frustrating.">
+          <Decision id="ai-assists" eyebrow="Decision 02" title="AI’s attempt to help had become frustrating.">
             <Columns layout="visual-text">
               <Figure image="testamy/interview" alt="AI interview in progress with progress steps, a timer and an “I am done” button" caption="The interview, with three deliberate limits: informed consent first, two follow-ups at most, recovery after failure." sizes="(max-width: 1099px) 100vw, 600px" />
               <div className="cs-stack">
                 <Reasoning
-                  problem="Candidates found repetitive AI interview questions frustrating. Employer research showed the highest-ranked candidate was not necessarily the person hired."
-                  judgement="We limited AI follow-up questions to two, introduced informed consent and enabled assessment recovery. Mandatory questions kept evaluation consistent, while employers retained final hiring decisions."
+                  problem="Candidates found repetitive AI interview questions frustrating."
+                  judgement="Candidate feedback was divided. Some valued the opportunity to elaborate, while others found repeated questions frustrating. I capped AI follow-ups at two to balance interview depth with candidate comfort. I also introduced informed consent and assessment recovery, while keeping hiring decisions in human hands."
                 />
-                <Outcome>AI recommends, the employer decides: candidate agency, assessment consistency and human accountability in balance.</Outcome>
+                <Outcome value="70%">of surveyed candidates preferred fewer AI follow-ups.</Outcome>
               </div>
             </Columns>
           </Decision>
@@ -78,40 +79,31 @@ export function Testamy() {
             <Columns layout="text-outcome">
               <Reasoning
                 problem="Candidates contacted support to find out their status, missed important emails, and sometimes bypassed Testamy to contact employers after distressing rejection messages."
-                judgement="We introduced clearer expectations, personalised communications, in-app messaging and more considered rejection language. Feedback-release deadlines stopped candidates waiting indefinitely."
+                judgement="I mapped the candidate journey to identify what information candidates needed and when, without overwhelming them or leaving them uncertain. I brought email updates into the app to encourage engagement, personalised communications and introduced feedback deadlines to prevent indefinite waiting."
               />
-              <Outcome value="About 5%">of support requests were process-uncertainty enquiries after the improvements.</Outcome>
+              <Outcome value="75% → 35%">of support enquiries related to candidate uncertainty. Candidates still contacted employers directly.</Outcome>
             </Columns>
           </Decision>
 
           <Decision id="value" eyebrow="Decision 04" title="Balancing monetisation with candidate trust." divided>
-            <Outcome value="300" huge>payments in the first month, helped by the ₦1,000 price and a repositioned offer. The practice interview and job agent features launched.</Outcome>
+            <Outcome value="300" huge>payments in the first month, helped by the ₦1,000 price and a repositioned offer.</Outcome>
             <Columns layout="pair">
               <Figure image="testamy/results-before" alt="Original screen offering results for five dollars with no context" caption="Before: an immediate paid-results prompt." sizes="(max-width: 599px) 100vw, 508px" />
               <Figure image="testamy/results-after" alt="Application insights screen listing what the report includes before asking for payment" caption="After: reconsidered timing, ₦1,000 price. Insights locked screen." sizes="(max-width: 599px) 100vw, 508px" />
             </Columns>
-            <Reasoning
-              problem="Candidates needed reasons to return even when not applying, and employers depended on an engaged candidate pool. An immediate paid-results prompt risked suggesting that revenue mattered more than candidates’ employment outcomes."
-              judgement="We reconsidered the timing and pricing of performance reports and expanded the candidate offering through AI practice interviews and a personalised job agent."
-            />
+            <Columns layout="text-outcome">
+              <Reasoning
+                problem="Candidate Insights launched without a single purchase. It was unclear whether candidates found it too expensive or simply didn’t see enough value in it."
+                judgement="The team agreed to lower the price, but I felt timing mattered too. I suggested testing where and when we introduced the offer, so candidates could better understand its value when it was most relevant to them."
+              />
+              <Outcome value="0 → 300">Payments post-update</Outcome>
+            </Columns>
           </Decision>
         </div>
       </Section>
 
       <Section id="experience" title="An experience built around the candidate.">
         <Recording poster="testamy/walkthrough" alt="Testamy test instructions screen: “Congratulations, you made it to the Test stage!”" caption="Dashboard, interview and results as one connected candidate journey." />
-      </Section>
-
-      <Section id="impact" title="Better for candidates. Better for the business.">
-        <div className="cs-rows">
-          <Row label="Adoption" large><p>20,000+ candidate signups</p></Row>
-          <Row label="Commercial value" large><p>300 first-month payments</p></Row>
-          <Row label="Experience" large>
-            <p>Wrong-account signups eliminated during a reported 60-day period</p>
-            <p className="cs-row-detail">Uncertainty-related enquiries accounted for approximately 5% of support requests after improvements.</p>
-          </Row>
-        </div>
-        <p className="cs-footnote">We also shipped AI interview practice and personalised career assistance. These results belong to the whole team and product; my work shaped the decisions above.</p>
       </Section>
 
       <Section id="reflection" title="Efficiency should never come at the expense of humanity.">

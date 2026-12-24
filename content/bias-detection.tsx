@@ -10,7 +10,7 @@ const gaps: { image: ImageName; alt: string; title: string; text: string }[] = [
 const stages: { image: ImageName; title: string; steps: [string, string][] }[] = [
   { image: 'bias/stage-research', title: 'Research & Modelling', steps: [
     ['01 · Research', 'Literature review, competitive analysis of existing tools, and analysis of 50,000 UK job adverts.'],
-    ['02 · Model', 'Built a 123-term bias dictionary and fine-tuned a BERT classifier.'],
+    ['02 · Model', 'Built a bias dictionary of 123 words and phrases across gender, disability, race and socio-economic status.'],
   ] },
   { image: 'bias/stage-design', title: 'Design & Development', steps: [
     ['03 · Prototype', 'Designed in Figma for simplicity, accessibility and no information overload.'],
@@ -115,7 +115,6 @@ export function BiasDetection() {
             <div className="cs-rule">
               <Labelled label="Outcome">Testing pushed this further: I changed the score from how biased an advert was to how inclusive it is (Iteration 2, below).</Labelled>
             </div>
-            <p className="cs-callout"><strong>What the score is, and isn’t:</strong> it rises as flagged terms are addressed. It’s a prompt to improve, not a guarantee of fairness or legal compliance.</p>
           </Decision>
 
           <Decision id="explainable" eyebrow="Decision 03" title="Make every recommendation explainable">

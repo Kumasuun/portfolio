@@ -1,0 +1,9 @@
+<svg width="300" height="200" viewBox="0 0 300 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="34.625" y="60.625" width="230.75" height="78.75" rx="9.375" stroke-width="1.25" stroke="#121212"/>
+<path d="M72 84L90 116H54L72 84Z" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke="#121212"/>
+<path d="M72 95V106" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke="#121212"/>
+<circle cx="72.0002" cy="111.5" r="1.3" fill="#121212"/>
+<path d="M112 84V116" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke="#121212" stroke-opacity="0.9"/>
+<path d="M134 112L136.24 112.75L138.48 113.37L140.72 113.85L142.96 114.17L145.2 114.3L147.44 114.25L149.68 114L151.92 113.57L154.16 112.97L156.4 112.21L158.64 111.3L160.88 110.28L163.12 109.17L165.36 107.99L167.6 106.78L169.84 105.56L172.08 104.35L174.32 103.18L176.56 102.07L178.8 101.03L181.04 100.07L183.28 99.2L185.52 98.41L187.76 97.71L190 97.08L192.24 96.52L194.48 96.02L196.72 95.56L198.96 95.13L201.2 94.7L203.44 94.28L205.68 93.85L207.92 93.4L210.16 92.92L212.4 92.4L214.64 91.86L216.88 91.29L219.12 90.7L221.36 90.1L223.6 89.5L225.84 88.9L228.08 88.33L230.32 87.8L232.56 87.31L234.8 86.89L237.04 86.54L239.28 86.28L241.52 86.09L243.76 86H246" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke="#121212"/>
+<circle cx="246" cy="86" r="4" fill="#0F4D3A"/>
+</svg>

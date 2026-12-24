@@ -24,10 +24,14 @@
 .cs-section.is-compact { padding: 72px 0; }
 .cs-overview h1 { max-width: 900px; font-size: 64px; font-weight: 500; line-height: 68px; }
 .cs-lead { max-width: 640px; color: var(--cs-text); font-size: 20px; line-height: 29px; }
+.cs-lead.is-medium { max-width: 700px; }
 .cs-lead.is-wide { max-width: 760px; }
+.cs-lead.is-full { max-width: 900px; }
+.cs-overview h1.is-wide { max-width: 960px; }
 .cs-section h2 { max-width: 900px; font-size: 44px; font-weight: 500; line-height: 48px; }
 .cs-section h2.is-wide { max-width: none; }
 .cs-intro { max-width: 680px; margin-top: -8px; color: var(--cs-text); font-size: 17px; line-height: 26px; }
+.cs-section-lead { max-width: 900px; margin-top: -16px; font-size: 20px; line-height: 30px; }
 .cs-body { max-width: 760px; font-size: 17px; line-height: 27px; }
 .cs-body.is-gaps { font-size: 18px; line-height: 28px; }
 .cs-body.is-muted { color: var(--cs-text); }
@@ -64,23 +68,24 @@
 .cs-footnote { max-width: 640px; color: var(--cs-text); font-size: 15px; line-height: 23px; }
 .cs-labelled .label + p { margin-top: 6px; font-size: 17px; line-height: 27px; }
 .cs-reasoning { display: grid; gap: 24px; align-content: start; max-width: 620px; }
+.cs-reasoning.is-wide { max-width: 920px; }
 .cs-stack { display: grid; gap: 32px; align-content: start; }
 .cs-stack.is-close { gap: 16px; }
 
 /* Decisions */
 .cs-decisions { display: grid; grid-template-columns: minmax(0, 1fr); gap: 96px; padding-top: 40px; }
 .cs-decisions.is-close { gap: 64px; padding-top: 0; }
+.cs-decisions.is-medium { gap: 80px; }
 .cs-decisions.is-iterations { gap: 80px; padding-top: 0; }
 .cs-decision { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; scroll-margin-top: calc(var(--header-height) + 24px); }
 .cs-decision.is-divided { padding-top: 48px; border-top: 1px solid var(--color-ink); }
-.cs-decision h3 { max-width: 640px; margin-top: 16px; font-size: 28px; font-weight: 500; line-height: 34px; }
+.cs-decision h3 { max-width: 670px; margin-top: 16px; font-size: 28px; font-weight: 500; line-height: 34px; }
 .cs-outcome { align-self: start; padding-top: 20px; border-top: 2px solid var(--color-ink); }
 .cs-outcome-value { margin-top: 10px; font-size: 64px; font-weight: 500; line-height: 1; }
 .cs-outcome-value.is-huge { font-size: 144px; }
 .cs-outcome-text { margin-top: 10px; font-size: 22px; font-weight: 500; line-height: 28px; }
-.cs-outcome-statement { margin-top: 10px; font-size: 26px; font-weight: 500; line-height: 33px; }
+.cs-outcome-statement { margin-top: 10px; font-size: 30px; font-weight: 500; line-height: 36px; }
 .cs-rule { padding-top: 20px; border-top: 2px solid var(--color-ink); }
-.cs-callout { padding: 16px 20px; border-radius: 8px; background: #e4e2d8; font-size: 15px; line-height: 24px; }
 
 /* Side by side */
 .cs-columns { display: grid; gap: 48px; }
@@ -100,6 +105,45 @@
 .cs-reflections { display: grid; grid-template-columns: repeat(2, minmax(0, 336px)); gap: 16px; }
 .cs-themes .cs-note, .cs-reflections .cs-note { padding-top: 16px; }
 .cs-themes p, .cs-reflections p { margin-top: 8px; font-size: 15px; line-height: 24px; }
+
+/* Heineken: flow, evidence, responsibilities, showcase */
+#challenge:has(.cs-flow), #oversight { gap: 56px; }
+#challenge:has(.cs-flow) .cs-section-lead, #oversight .cs-section-lead { margin-top: -40px; }
+#challenge .cs-section-lead { max-width: none; }
+#oversight .cs-section-lead { max-width: 760px; }
+.cs-flow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 66px; }
+.cs-flow li { position: relative; }
+.cs-flow img { width: 100%; }
+.cs-flow li + li::before { content: ''; position: absolute; right: 100%; top: 0; width: 66px; aspect-ratio: 66 / 200; background: url('/images/heineken/arrow.svg') center / contain no-repeat; }
+.cs-flow p { margin-top: 20px; font-size: 16px; line-height: 21px; text-align: center; }
+.cs-flow .is-focus p { font-weight: 500; }
+.cs-details { display: grid; gap: 28px; padding-top: 40px; border-top: 1px solid var(--cs-line); }
+.cs-row .cs-goal { font-size: 20px; font-weight: 500; line-height: 28px; }
+.cs-visual-group { display: grid; gap: 12px; }
+.cs-visual-group > .is-pair { margin-bottom: 4px; }
+.cs-question { display: grid; gap: 12px; align-content: start; }
+.cs-question h4 { font-size: 20px; font-weight: 500; line-height: 26px; }
+.cs-evidence { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 4px; padding-top: 16px; border-top: 1px solid var(--cs-line); }
+.cs-evidence dd { margin: 6px 0 0; font-size: 17px; font-weight: 500; line-height: 26px; }
+.cs-oversight-art { width: 100%; }
+.cs-responsibilities { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 17px; line-height: 26px; text-align: left; }
+.cs-responsibilities th { padding: 24px 48px 24px 0; font-size: 28px; font-weight: 500; line-height: 34px; }
+.cs-responsibilities td { padding: 16px 48px 16px 0; vertical-align: top; }
+.cs-responsibilities :is(th, td) + :is(th, td) { padding-left: 48px; padding-right: 0; border-left: 1px solid var(--cs-line); }
+.cs-responsibilities tbody tr { border-block: 1px solid var(--cs-line); }
+.showcase-tabs { display: flex; gap: 32px; padding-bottom: 20px; overflow-x: auto; }
+.showcase-tabs button { flex: none; padding-bottom: 8px; border-bottom: 1px solid transparent; color: var(--cs-text); font-size: 16px; line-height: 20px; transition: color .2s ease-out; }
+.showcase-tabs button:hover { color: var(--color-ink); }
+.showcase-tabs button[aria-selected='true'] { border-color: var(--color-ink); color: var(--color-ink); font-weight: 500; }
+.showcase [role='tabpanel']:not([hidden]) { animation: dissolve .25s ease-in-out; }
+.showcase img { width: 100%; }
+.showcase-caption { margin-top: 16px; font-size: 16px; line-height: 24px; }
+.showcase-note { margin-top: 6px; color: var(--color-muted); font-size: 14px; line-height: 20px; }
+.cs-lined-rows .cs-row { padding: 16px 0; border-top: 1px solid var(--cs-line); }
+.cs-lined-rows p:not(.label) { max-width: 640px; }
+.cs-next-tests { padding-top: 16px; }
+.cs-next-tests h3 { margin-bottom: 24px; font-size: 28px; font-weight: 500; line-height: 34px; }
+.cs-closing { padding-top: 32px; border-top: 1px solid var(--color-ink); font-size: 26px; font-weight: 500; line-height: 34px; text-wrap: balance; }
 
 /* Bias detection: gaps and stages */
 .cs-gaps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
@@ -152,6 +196,20 @@
   .cs-metric-value { font-size: 40px; line-height: 44px; }
   #challenge .cs-facts, .is-pair, .is-halves, .is-thirds, .is-steps, .cs-themes, .cs-reflections, .cs-gaps { grid-template-columns: 1fr; }
   .cs-columns, .cs-gaps { gap: 24px; }
+  .cs-section-lead { font-size: 18px; line-height: 27px; }
+  #challenge:has(.cs-flow), #oversight { gap: 32px; }
+  #challenge:has(.cs-flow) .cs-section-lead, #oversight .cs-section-lead { margin-top: -16px; }
+  .cs-flow { grid-template-columns: 1fr; gap: 56px; }
+  .cs-flow img { width: 240px; margin: 0 auto; }
+  .cs-flow p { margin-top: 8px; }
+  .cs-flow li + li::before { right: auto; top: -52px; left: calc(50% - 24px); width: 48px; height: 48px; aspect-ratio: auto; background-size: 60px auto; transform: rotate(90deg); }
+  .cs-evidence { grid-template-columns: 1fr; gap: 16px; }
+  .cs-responsibilities { font-size: 15px; line-height: 22px; }
+  .cs-responsibilities th { padding: 16px 12px 16px 0; font-size: 19px; line-height: 25px; }
+  .cs-responsibilities td { padding: 12px 12px 12px 0; }
+  .cs-responsibilities :is(th, td) + :is(th, td) { padding-left: 12px; }
+  .showcase-tabs { gap: 24px; margin-right: calc(var(--gutter) * -1); padding-right: var(--gutter); }
+  .cs-closing { font-size: 22px; line-height: 30px; }
   .cs-row { grid-template-columns: 1fr; gap: 8px; }
   .cs-row.is-large > div { font-size: 23px; line-height: 30px; }
   .cs-decision { gap: 24px; }

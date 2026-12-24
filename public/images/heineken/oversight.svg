@@ -1,0 +1,48 @@
+<svg width="1032" height="140" viewBox="0 0 1032 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_413_17058)">
+<path d="M24 22L190 38" stroke="#D5D3C8"/>
+<path d="M24 22L190 72" stroke="#D5D3C8"/>
+<path d="M24 56L190 38" stroke="#D5D3C8"/>
+<path d="M24 56L190 72" stroke="#D5D3C8"/>
+<path d="M24 56L190 106" stroke="#D5D3C8"/>
+<path d="M24 90L190 38" stroke="#D5D3C8"/>
+<path d="M24 90L190 72" stroke="#D5D3C8"/>
+<path d="M24 90L190 106" stroke="#D5D3C8"/>
+<path d="M24 124L190 72" stroke="#D5D3C8"/>
+<path d="M24 124L190 106" stroke="#D5D3C8"/>
+<path d="M190 38L356 55" stroke="#D5D3C8"/>
+<path d="M190 38L356 89" stroke="#D5D3C8"/>
+<path d="M190 72L356 55" stroke="#D5D3C8"/>
+<path d="M190 72L356 89" stroke="#D5D3C8"/>
+<path d="M190 106L356 55" stroke="#D5D3C8"/>
+<path d="M190 106L356 89" stroke="#D5D3C8"/>
+<path d="M24 56L190 72" stroke-width="1.5" stroke="#0F4D3A"/>
+<path d="M190 72L356 55" stroke-width="1.5" stroke="#0F4D3A"/>
+<path d="M356 55H436" stroke-width="1.5" stroke="#0F4D3A"/>
+<circle cx="24" cy="22" r="4.5" fill="#F2F1EC" stroke="#55544F"/>
+<circle cx="24" cy="56" r="4.5" fill="#F2F1EC" stroke="#55544F"/>
+<circle cx="24" cy="90" r="4.5" fill="#F2F1EC" stroke="#55544F"/>
+<circle cx="24" cy="124" r="4.5" fill="#F2F1EC" stroke="#55544F"/>
+<circle cx="190" cy="38" r="4.5" fill="#F2F1EC" stroke="#55544F"/>
+<circle cx="190" cy="72" r="4.5" fill="#F2F1EC" stroke="#55544F"/>
+<circle cx="190" cy="106" r="4.5" fill="#F2F1EC" stroke="#55544F"/>
+<circle cx="356" cy="55" r="4.5" fill="#F2F1EC" stroke="#55544F"/>
+<circle cx="356" cy="89" r="4.5" fill="#F2F1EC" stroke="#55544F"/>
+<circle cx="24" cy="56" r="4.5" fill="#0F4D3A" stroke="#0F4D3A"/>
+<circle cx="190" cy="72" r="4.5" fill="#0F4D3A" stroke="#0F4D3A"/>
+<circle cx="356" cy="55" r="4.5" fill="#0F4D3A" stroke="#0F4D3A"/>
+<circle cx="436" cy="55" r="4.5" fill="#0F4D3A" stroke="#0F4D3A"/>
+<rect x="515.5" width="1" height="140" fill="#D5D3C8"/>
+<path d="M588.5 69.9998L595.367 72.8943L602.233 75.6831L609.1 78.1669L615.967 80.1612L622.833 81.5104L629.7 82.0998L636.567 81.8646L643.433 80.7963L650.3 78.9447L657.167 76.4165L664.033 73.3688L670.9 69.9998L677.767 66.5359L684.633 63.2165L691.5 60.2771L698.367 57.9332L705.233 56.3642L712.1 55.6998L718.967 56.01L725.833 57.2981L732.7 59.4993L739.567 62.4831L746.433 66.0614L753.3 69.9998L760.167 74.0331L767.033 77.8831L773.9 81.2782L780.767 83.9717L787.633 85.7605L794.5 86.4998L801.367 86.1147L808.233 84.6068L815.1 82.056L821.967 78.6165L828.833 74.5076L835.7 69.9998L842.567 65.3971L849.433 61.0165L856.3 57.1658L863.167 54.1227L870.033 52.1141L876.9 51.2998L883.767 51.7599L890.633 53.4876L897.5 56.388L904.367 60.2831L911.233 64.9226L918.1 69.9998L924.967 75.1719L931.833 80.0831L938.7 84.3894L945.567 87.7822L952.433 90.0106L959.3 90.8998L966.167 90.3647L973.033 88.4173L979.9 85.1672L986.767 80.8165L993.633 75.6464L1000.5 69.9998" stroke="#55544F"/>
+<circle cx="796.5" cy="70" r="43.25" stroke-width="1.5" stroke="#121212"/>
+<path d="M796.5 8V26" stroke-width="1.5" stroke="#121212"/>
+<circle cx="796.5" cy="8" r="3" fill="#121212" stroke="#121212"/>
+<path d="M796.5 114V132" stroke-width="1.5" stroke="#121212"/>
+<path d="M786.5 132H806.5" stroke-width="1.5" stroke="#121212"/>
+</g>
+<defs>
+<clipPath id="clip0_413_17058">
+<rect width="1032" height="140" fill="white"/>
+</clipPath>
+</defs>
+</svg>
