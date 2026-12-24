@@ -15,13 +15,13 @@ export function Footer() {
         <p className="footer-links">
           <OptionalLink href={site.linkedInUrl}>LinkedIn</OptionalLink>
           <span aria-hidden="true">·</span>
-          <OptionalLink href={site.behanceUrl}>Behance</OptionalLink>
           {site.mediumUrl && (
             <>
-              <span aria-hidden="true">·</span>
               <OptionalLink href={site.mediumUrl}>Medium</OptionalLink>
+              <span aria-hidden="true">·</span>
             </>
           )}
+          <OptionalLink href={site.behanceUrl}>Behance</OptionalLink>
         </p>
       </div>
     </footer>
