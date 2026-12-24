@@ -38,7 +38,7 @@ export function Figure({ image, alt, caption, scroll, sizes = '(max-width: 1099p
   image: ImageName; alt: string; caption?: string; scroll?: boolean; sizes?: string;
 }) {
   const [src, width, height] = images[image];
-  const picture = <Image src={src} alt={alt} width={width} height={height} sizes={sizes} />;
+  const picture = <Image src={src} alt={alt} width={width} height={height} sizes={sizes} quality={90} />;
   return (
     <figure className="cs-figure">
       {scroll ? <div className="cs-scroll" tabIndex={0} role="group" aria-label={`${alt} (scrolls sideways)`}>{picture}</div> : picture}

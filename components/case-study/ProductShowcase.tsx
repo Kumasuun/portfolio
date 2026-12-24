@@ -49,7 +49,7 @@ export function ProductShowcase({ screens, note }: { screens: Screen[]; note: st
         const [src, width, height] = images[screen.image];
         return (
           <div key={screen.tab} role="tabpanel" id={`${id}-panel-${i}`} aria-labelledby={`${id}-tab-${i}`} hidden={i !== active} tabIndex={0}>
-            <Image src={src} alt={screen.alt} width={width} height={height} sizes="(max-width: 1099px) 100vw, 1032px" />
+            <Image src={src} alt={screen.alt} width={width} height={height} sizes="(max-width: 1099px) 100vw, 1032px" quality={90} />
             <p className="showcase-caption">{screen.caption}</p>
           </div>
         );
