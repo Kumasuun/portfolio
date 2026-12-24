@@ -24,7 +24,6 @@ export const site = {
   email: 'taciakimberly001@gmail.com',
   resumeUrl: '/Kimberly-Ukura-CV.pdf' as string | null,
   linkedInUrl: 'https://www.linkedin.com/in/kimberly-ukura/',
-  behanceUrl: 'https://www.behance.net/kumasuun',
   mediumUrl: 'https://medium.com/@KreativeKravings',
   // Set to false to remove the cartoon cursor.
   customCursor: true,
