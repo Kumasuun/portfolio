@@ -8,7 +8,7 @@ export function BeyondTheWork() {
       <div className="event-grid">
         {events.map((event) => (
           <figure key={event.image}>
-            <Image src={event.image} alt={event.alt} width={842} height={720} sizes="(max-width: 599px) 100vw, (max-width: 1099px) 50vw, 33vw" />
+            <Image src={event.image} alt={event.alt} width={842} height={720} sizes="(max-width: 599px) 100vw, (max-width: 1099px) 50vw, 33vw" quality={90} />
             <figcaption>{event.caption}</figcaption>
           </figure>
         ))}
