@@ -88,7 +88,7 @@ export function Testamy() {
           <Decision id="value" eyebrow="Decision 04" title="Balancing monetisation with candidate trust." spaced>
             <Columns layout="pair">
               <Figure image="testamy/results-before" alt="Original screen offering results for five dollars with no context" caption="Before: an immediate paid-results prompt." sizes="(max-width: 599px) 100vw, 508px" />
-              <Figure image="testamy/results-after" alt="Application insights screen listing what the report includes before asking for payment" caption="After: reconsidered timing, ₦1,000 price. Insights locked screen." sizes="(max-width: 599px) 100vw, 508px" />
+              <Figure image="testamy/results-after" alt="Application insights screen listing what the report includes before asking for payment" caption="After: reconsidered timing, ₦1,999 price. Insights locked screen." sizes="(max-width: 599px) 100vw, 508px" />
             </Columns>
             <Columns layout="text-outcome">
               <Reasoning
