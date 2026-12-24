@@ -186,14 +186,15 @@ a.project-link::after { content: ''; position: absolute; inset: 0; border-radius
   .tools ul { flex: 1; flex-wrap: wrap; min-width: 0; gap: 24px 0; }
 }
 
-/* Custom cursor. Turn it off with `customCursor` in data/portfolio.ts. */
-.cursor { position: fixed; top: 0; left: 0; z-index: 100; pointer-events: none; mix-blend-mode: difference; will-change: transform; }
-.cursor[data-state='project'] { mix-blend-mode: normal; }
-.cursor-circle { position: absolute; display: grid; place-items: center; width: 136px; height: 136px; margin: -68px 0 0 -68px; border-radius: 50%; background: #fff; transform: scale(.2); transition: transform .35s cubic-bezier(.2, .9, .3, 1.2), background-color .2s ease-out; }
-.cursor[data-state='link'] .cursor-circle { transform: scale(.5); }
-.cursor[data-state='big'] .cursor-circle { transform: scale(1.1); }
-.cursor[data-state='project'] .cursor-circle { background: var(--color-ink); transform: scale(1); }
-.cursor[data-state='hidden'] .cursor-circle { transform: scale(0); }
-.cursor-circle span { max-width: 88px; color: var(--color-paper); font-size: 16px; font-weight: 500; line-height: 20px; text-align: center; opacity: 0; transition: opacity .15s ease-out; }
-.cursor[data-state='project'] span { opacity: 1; transition-delay: .1s; }
-@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) { .cursor { display: none; } }
+/* Hand cursor. Turn it off with `customCursor` in data/portfolio.ts. */
+.hand { position: fixed; top: 0; left: 0; z-index: 100; width: 0; height: 0; pointer-events: none; user-select: none; visibility: hidden; }
+.hand[data-shown='true'] { visibility: visible; }
+/* Tilt, size and squash all turn around the fingertip, so it stays exactly on the pointer. */
+.hand-drawing { position: absolute; top: 0; left: -41px; overflow: visible; transform-origin: 41px 0; will-change: transform; }
+.hand-burst { position: absolute; top: -1px; left: -1px; overflow: visible; }
+.hand-line { opacity: 0; transform-origin: 0 0; }
+.hand-label { position: absolute; top: 52px; left: 80px; padding: 6px 12px; border-radius: 4px; background: var(--color-ink); color: var(--color-paper); font-size: 14px; font-weight: 500; line-height: 18px; white-space: nowrap; opacity: 0; transition: opacity .15s ease-out; }
+.hand[data-label='true'] .hand-label { opacity: 1; }
+.hand[data-side='left'] .hand-label { left: auto; right: 60px; }
+/* data-hand is only present while the hand is on screen. Without it, the system pointer is untouched. */
+html[data-hand], html[data-hand] * { cursor: none !important; }

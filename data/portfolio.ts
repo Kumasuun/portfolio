@@ -26,7 +26,7 @@ export const site = {
   linkedInUrl: 'https://www.linkedin.com/in/kimberly-ukura/',
   behanceUrl: 'https://www.behance.net/kumasuun',
   mediumUrl: 'https://medium.com/@KreativeKravings',
-  // Set to false to remove the animated cursor.
+  // Set to false to remove the cartoon hand cursor.
   customCursor: true,
   availability: 'Open to UX and product design roles, remote or hybrid.',
 };
