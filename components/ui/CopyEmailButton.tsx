@@ -2,7 +2,26 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-const COPIED_FOR = 2000;
+const COPIED_FOR = 3000;
+
+/** Copies text, with an older method for browsers inside apps such as LinkedIn, where the modern one can be missing. */
+async function copyText(text: string) {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch (error) {
+    const focused = document.activeElement as HTMLElement | null;
+    const field = document.createElement('textarea');
+    field.value = text;
+    field.readOnly = true;
+    field.style.cssText = 'position:fixed;top:0;opacity:0;font-size:16px';
+    document.body.append(field);
+    field.select();
+    const copied = document.execCommand('copy');
+    field.remove();
+    focused?.focus({ preventScroll: true });
+    if (!copied) throw error;
+  }
+}
 
 /**
  * Copies the email address and confirms it in the button's own label.
@@ -36,8 +55,8 @@ export function CopyEmailButton({ email, label, className }: { email: string; la
   async function copy() {
     setAnnouncement(''); // Emptied first, so a second press is announced again.
     try {
-      await navigator.clipboard.writeText(email);
-      clearTimeout(timer.current); // A new press starts the 2 seconds again.
+      await copyText(email);
+      clearTimeout(timer.current); // A new press starts the 3 seconds again.
       setState('copied');
       setAnnouncement('Email copied');
       timer.current = setTimeout(() => {
@@ -55,7 +74,7 @@ export function CopyEmailButton({ email, label, className }: { email: string; la
     <span ref={wrapper} className="copy-email" data-state={state}>
       <button type="button" className={className} onClick={copy}>
         <span className="copy-label">{label}</span>
-        <span className="copy-done" aria-hidden="true">Copied ✓</span>
+        <span className="copy-done" aria-hidden="true"><span className="copy-long">Email copied ✓</span><span className="copy-short">Copied ✓</span></span>
       </button>
       {state === 'failed' && <span className="copy-fallback">{email}</span>}
       <span role="status" className="visually-hidden">{announcement}</span>
