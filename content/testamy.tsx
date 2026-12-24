@@ -103,7 +103,7 @@ export function Testamy() {
       </Section>
 
       <Section id="experience" title="An experience built around the candidate.">
-        <Recording poster="testamy/walkthrough" alt="Testamy test instructions screen: “Congratulations, you made it to the Test stage!”" caption="Dashboard, interview and results as one connected candidate journey." />
+        <Recording poster="testamy/walkthrough" video="/videos/testamy.mp4" alt="Screen recording: a candidate reads the test instructions, gives consent and completes three test modules" caption="Dashboard, interview and results as one connected candidate journey." />
       </Section>
 
       <Section id="reflection" title="Efficiency should never come at the expense of humanity.">
