@@ -74,7 +74,7 @@ export function CopyEmailButton({ email, label, className }: { email: string; la
     <span ref={wrapper} className="copy-email" data-state={state}>
       <button type="button" className={className} onClick={copy}>
         <span className="copy-label">{label}</span>
-        <span className="copy-done" aria-hidden="true"><span className="copy-long">Email copied ✓</span><span className="copy-short">Copied ✓</span></span>
+        <span className="copy-done" aria-hidden="true">Email copied ✓</span>
       </button>
       {state === 'failed' && <span className="copy-fallback">{email}</span>}
       <span role="status" className="visually-hidden">{announcement}</span>

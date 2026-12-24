@@ -48,7 +48,7 @@ export function BiasDetection() {
       </section>
 
       <Section id="challenge" title="Exclusion can begin before a candidate applies" wide>
-        <Figure image="bias/journey" scroll alt="A job advert with flagged words leads either to applying, then screening, interview and hiring, or to deciding not to apply. This project acts on the advert." />
+        <Figure image="bias/journey" phoneImage="bias/journey-phone" alt="A job advert with flagged words leads either to applying, then screening, interview and hiring, or to deciding not to apply. This project acts on the advert." />
         <Columns layout="halves">
           <Labelled label="The problem">My own experience of the job market made me question how wording discourages candidates before they apply. I wanted to help employers at the first point of contact: the advert.</Labelled>
           <Labelled label="My goal">Make inclusive writing easier, without making recruiters feel judged or taking decisions away from them.</Labelled>
@@ -88,7 +88,7 @@ export function BiasDetection() {
       <Section id="decisions" title="Four decisions that shaped the product" compact>
         <div className="cs-decisions is-close">
           <Decision id="context" eyebrow="Decision 01" title="Bias depends on context, not just keywords">
-            <Figure image="bias/dictionary-vs-bert" scroll alt="The dictionary flags “strong communication skills” and “benefits”. BERT correctly ignores “William H Brown” and “your opt-out will be invalid”, but still misreads “Oriental Food Technical Coordinator”." />
+            <Figure image="bias/dictionary-vs-bert" phoneImage="bias/dictionary-vs-bert-phone" alt="The dictionary flags “strong communication skills” and “benefits”. BERT correctly ignores “William H Brown” and “your opt-out will be invalid”, but still misreads “Oriental Food Technical Coordinator”." />
             <Columns layout="pair">
               <Figure image="bias/hybrid" alt="A submitted advert goes to both BERT and the lexicon, and their results combine into one response" sizes="(max-width: 599px) 100vw, 508px" />
               <Figure image="bias/false-alarms" alt="False-alarm rate: BERT 0.89, whole-word dictionary 0.95, deployed dictionary 0.98, TF-IDF–LR 0.99" sizes="(max-width: 599px) 100vw, 508px" />
@@ -105,7 +105,7 @@ export function BiasDetection() {
           </Decision>
 
           <Decision id="improvement" eyebrow="Decision 02" title="Encourage improvement, not blame">
-            <Figure image="bias/fairness-index" scroll alt="A list of flagged words becomes a Fairness Index with bars for gender inclusivity, equity of opportunity, cultural inclusivity and accessibility. Illustrative layout, not measured scores." />
+            <Figure image="bias/fairness-index" phoneImage="bias/fairness-index-phone" alt="A list of flagged words becomes a Fairness Index with bars for gender inclusivity, equity of opportunity, cultural inclusivity and accessibility. Illustrative layout, not measured scores." />
             <Columns layout="text-outcome">
               <Reasoning
                 problem="A list of flagged words can read as an accusation, which makes writers defensive instead of reflective."
@@ -116,7 +116,7 @@ export function BiasDetection() {
           </Decision>
 
           <Decision id="explainable" eyebrow="Decision 03" title="Make every recommendation explainable">
-            <Figure image="bias/explained-flag" scroll alt="A flagged term, “Assertive”, labelled with its bias category, a short reason and an inclusive alternative, with accept and dismiss actions" />
+            <Figure image="bias/explained-flag" phoneImage="bias/explained-flag-phone" alt="A flagged term, “Assertive”, labelled with its bias category, a short reason and an inclusive alternative, with accept and dismiss actions" />
             <Columns layout="text-outcome">
               <Reasoning
                 problem="People won’t trust or act on a flag they don’t understand."
@@ -162,7 +162,7 @@ export function BiasDetection() {
             </Columns>
           </Decision>
           <Decision eyebrow="Iteration 2" title="From “% biased” to “% fair & inclusive”">
-            <Figure image="bias/score-reframed" scroll alt="The score changes from “9% bias” to “91% fair and inclusive”, with a Fairness Index and a suggested replacement" />
+            <Figure image="bias/score-reframed" phoneImage="bias/score-reframed-phone" alt="The score changes from “9% bias” to “91% fair and inclusive”, with a Fairness Index and a suggested replacement" />
             <Columns layout="halves">
               <Labelled label="What I observed">Showing how biased an advert was put the focus on failure, the defensive reaction this tool was meant to avoid.</Labelled>
               <Labelled label="What I changed">I reframed the score to show how inclusive the advert is, so the same result reads as <Highlight>progress to build on</Highlight>.</Labelled>
