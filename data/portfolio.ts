@@ -9,7 +9,8 @@ export type Project = {
   /** Each entry is one line of the headline on wide screens. */
   headline: string[];
   description: string;
-  outcomes: string[];
+  /** `figure` is shown large and highlighted; `text` follows it on the same line. */
+  outcomes: { figure: string; text: string }[];
   image: string;
   imageAlt: string;
   href: string | null;
@@ -42,8 +43,8 @@ export const projects: Project[] = [
     description:
       'I designed the candidate side of an AI interview platform, including how it recovers from failure.',
     outcomes: [
-      '20,000+ candidates signed up in 3 months',
-      '15% → 0% of candidates accidentally signing up as employers.',
+      { figure: '20,000+', text: 'candidates signed up in 3 months' },
+      { figure: '15% → 0%', text: 'of candidates accidentally signing up as employers.' },
     ],
     image: '/images/project-testamy.webp',
     imageAlt: 'Testamy candidate dashboard showing applications, assessments and upcoming interviews',
@@ -58,8 +59,8 @@ export const projects: Project[] = [
     description:
       'I designed and built a tool that flags biased wording in job ads and suggests alternatives.',
     outcomes: [
-      '<1 minute to review and revise a job advert',
-      '1 click to replace potentially biased language',
+      { figure: '<1 minute', text: 'to review and revise a job advert' },
+      { figure: '1 click', text: 'to replace potentially biased language' },
     ],
     image: '/images/project-bias-detection.webp',
     imageAlt: 'Job advert editor highlighting biased words, with a fairness score and suggested replacements',
@@ -74,8 +75,8 @@ export const projects: Project[] = [
     description:
       'I designed a unified dashboard that helps engineers monitor equipment health, prioritise critical alerts and identify potential failures across production lines, even while on the move.',
     outcomes: [
-      '1 dashboard replacing multiple monitoring systems',
-      '400+ data streams organised into 3 alert levels',
+      { figure: '1 dashboard', text: 'replacing multiple monitoring systems' },
+      { figure: '400+', text: 'data streams organised into 3 alert levels' },
     ],
     image: '/images/project-heineken.webp',
     imageAlt: 'Dark dashboard showing machine alerts, upcoming maintenance and plant health for a Heineken site',

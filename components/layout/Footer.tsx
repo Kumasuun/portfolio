@@ -1,5 +1,5 @@
-import Image from 'next/image';
 import { OptionalLink } from '@/components/ui/OptionalLink';
+import { Wordmark } from '@/components/ui/Wordmark';
 import { site } from '@/data/portfolio';
 
 export function Footer() {
@@ -9,7 +9,7 @@ export function Footer() {
         <p>{site.availability}</p>
         <a className="footer-cta" href={`mailto:${site.email}`}>Get in touch</a>
       </div>
-      <Image className="wordmark" src="/images/kimberly-wordmark.svg" alt="Kimberly" width={1287} height={270} unoptimized />
+      <Wordmark />
       <div className="footer-bottom">
         <p>© 2026 {site.name}</p>
         <p className="footer-links">

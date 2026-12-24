@@ -44,7 +44,9 @@ export function CustomCursor() {
         // The label shows over the image only, so it never covers the text.
         const image = project.querySelector('.project-thumb')!.getBoundingClientRect();
         const overImage = target.x <= image.right && target.y >= image.top && target.y <= image.bottom;
-        return overImage && project.querySelector('a.project-link') ? 'project' : 'default';
+        // Stay small while the thumbnail demo plays, so the label does not cover it.
+        const demoPlaying = project.querySelector('[data-demo][data-state="playing"]');
+        return overImage && !demoPlaying && project.querySelector('a.project-link') ? 'project' : 'default';
       }
       return element.closest(INTERACTIVE) ? 'link' : 'default';
     }
