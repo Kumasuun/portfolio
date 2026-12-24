@@ -103,7 +103,7 @@ export function Header() {
         <Link className="nav-link" href="/#work" aria-current={inCaseStudy || section === 'work' ? 'true' : undefined} onClick={close}>Work</Link>
         <Link className="nav-link" href="/#about" aria-current={section === 'about' ? 'true' : undefined} onClick={close}>About</Link>
         <OptionalLink className="nav-link" href={site.resumeUrl}>Resume</OptionalLink>
-        <CopyEmailButton email={site.email} />
+        <CopyEmailButton email={site.email} label="Contact" className="nav-link" />
         <span ref={underline} className="nav-underline" aria-hidden="true" />
       </nav>
     </header>

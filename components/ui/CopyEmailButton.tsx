@@ -8,7 +8,7 @@ const COPIED_FOR = 2000;
  * Copies the email address and confirms it in the button's own label.
  * If the browser blocks copying, the address is shown so it can be copied by hand.
  */
-export function CopyEmailButton({ email }: { email: string }) {
+export function CopyEmailButton({ email, label, className }: { email: string; label: string; className: string }) {
   const [state, setState] = useState<'idle' | 'copied' | 'failed'>('idle');
   const [announcement, setAnnouncement] = useState('');
   const wrapper = useRef<HTMLSpanElement>(null);
@@ -53,8 +53,8 @@ export function CopyEmailButton({ email }: { email: string }) {
 
   return (
     <span ref={wrapper} className="copy-email" data-state={state}>
-      <button type="button" className="nav-link" onClick={copy}>
-        <span className="copy-label">Contact</span>
+      <button type="button" className={className} onClick={copy}>
+        <span className="copy-label">{label}</span>
         <span className="copy-done" aria-hidden="true">Copied ✓</span>
       </button>
       {state === 'failed' && <span className="copy-fallback">{email}</span>}

@@ -38,6 +38,7 @@ function isOverText(element: Element, x: number, y: number) {
 /** What the cursor should look like over this element. `null` means show the normal pointer. */
 function lookFor(element: Element | null, x: number, y: number): Look | null {
   if (!element || element.closest(NORMAL_POINTER)) return null;
+  if (element.closest('.footer-cta')) return { size: 1.15, label: 'Copy my email' };
   if (element.closest('.copy-email button')) return { size: 1.15, label: 'Get in touch' };
 
   // An invisible link covers the whole card, so look at what is underneath it. The
