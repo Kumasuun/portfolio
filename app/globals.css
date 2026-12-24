@@ -43,7 +43,7 @@ a.nav-link:hover, button.nav-link:hover { background: var(--color-hover); }
 .menu-button { display: none; }
 .copy-email { position: relative; }
 /* Both labels share the button. "Copied ✓" sits on top, so it never changes the width. */
-.copy-email .nav-link { position: relative; }
+.copy-email button { position: relative; }
 .copy-label, .copy-done { transition: opacity .15s ease-out; }
 .copy-done { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; white-space: nowrap; opacity: 0; }
 .copy-email[data-state='copied'] .copy-label { opacity: 0; }
@@ -56,9 +56,13 @@ a.nav-link:hover, button.nav-link:hover { background: var(--color-hover); }
 .hero { display: flex; flex-direction: column; gap: 28px; padding: 40px var(--gutter); }
 .hero h1 { font-size: 128px; font-weight: 500; letter-spacing: -.03em; line-height: 163px; }
 .positioning { font-size: 22px; line-height: 32px; }
-/* The line is a background, so it never moves the text. Its normal state is finished; the animation only plays the drawing. */
-.hero-underline { padding-bottom: 1px; background: linear-gradient(var(--color-outcome), var(--color-outcome)) no-repeat 0 100% / 100% 3px; animation: draw-line .5s ease-out .3s backwards; }
-@keyframes draw-line { from { background-size: 0 3px; } }
+/* Each letter stretches from the text baseline, .346em below its middle, so the name stays on its line. */
+.hero-word { display: inline-block; white-space: nowrap; }
+.hero-letter { display: inline-block; transform-origin: 50% calc(50% + .346em); transition: transform .22s ease-out; animation: letter-wave .8s ease-in-out calc(.35s + var(--i) * .06s) backwards; }
+@keyframes letter-wave { 40% { scale: 1 1.3; } 70% { scale: 1 .93; } }
+/* The same highlighter as the project results. It starts once the wave has passed, so it is not missed. */
+.hero-underline { background: linear-gradient(#efe09a, #efe09a) no-repeat 0 82% / 100% 42%; animation: draw-highlight .6s ease-out 1.5s backwards; }
+@keyframes draw-highlight { from { background-size: 0 42%; } }
 
 /* Work */
 .work { padding: 56px var(--gutter) 96px; }
@@ -88,7 +92,7 @@ a.project-link::after { content: ''; position: absolute; inset: 0; border-radius
 @media (prefers-reduced-motion: no-preference) {
   .project-thumb :is(img, [data-demo]) { transition: transform .25s ease-out; }
   a.project-link span { display: inline-block; transition: transform .2s ease-out; }
-  .project:is(:hover, :has(a.project-link:focus-visible)) .project-thumb :is(img, [data-demo]) { transform: scale(1.02); }
+  .project:is(:hover, :has(a.project-link:focus-visible)) .project-thumb :is(img, [data-demo]) { transform: scale(1.05); }
   .project:is(:hover, :has(a.project-link:focus-visible)) a.project-link span { transform: translate(3px, -3px); }
 }
 
@@ -125,9 +129,13 @@ a.project-link::after { content: ''; position: absolute; inset: 0; border-radius
 .site-footer { padding: 72px var(--gutter) 48px; background: var(--color-footer); color: #fff; }
 .footer-top { display: flex; align-items: center; justify-content: space-between; gap: 24px; font-size: 20px; line-height: 26px; }
 .footer-cta { flex: none; padding: 14px 24px; border-radius: 999px; background: #fff; color: var(--color-ink); font-size: 14px; font-weight: 500; line-height: 18px; transition: background-color .15s; }
+.footer-top .copy-email { display: flex; flex: none; }
+.footer-top .copy-fallback { top: 54px; background: #fff; color: var(--color-ink); }
 .footer-cta:hover { background: var(--color-hover); }
 .wordmark { display: block; width: 98.1%; height: auto; margin: 51px auto 162px; overflow: visible; }
-.wordmark path { transform-box: view-box; transform-origin: 0 100%; transition: transform .22s ease-out; }
+.wordmark path { transform-box: view-box; transform-origin: 0 100%; transition: transform .22s ease-out; animation: name-wave 2.8s ease-in-out calc(var(--i) * .25s - 2.8s) infinite; }
+/* `scale` is separate from `transform`, so the wave and the pointer stretch add together. */
+@keyframes name-wave { 0%, 100% { scale: 1 .87; } 50% { scale: 1 1.06; } }
 .footer-bottom { display: flex; justify-content: space-between; gap: 16px; color: var(--color-footer-muted); font-size: 14px; line-height: 18px; }
 .footer-links { display: flex; gap: 8px; }
 .footer-links a:hover { color: #fff; }
@@ -159,9 +167,10 @@ a.project-link::after { content: ''; position: absolute; inset: 0; border-radius
   .nav-underline { display: none; }
   .nav-link { width: 100%; padding: 16px 6px; font-size: 18px; line-height: 24px; text-align: left; }
   .nav-link[aria-current]::after { left: 0; right: auto; top: 18px; bottom: 18px; width: 2px; height: auto; }
-  .copy-done { justify-content: flex-start; padding: inherit; }
-  .copy-fallback { right: 6px; top: 50%; transform: translateY(-50%); }
-  .copy-email { display: block; }
+  .site-nav .copy-done { justify-content: flex-start; padding: inherit; }
+  .site-nav .copy-fallback { right: 6px; top: 50%; transform: translateY(-50%); }
+  .site-nav .copy-email { display: block; }
+  .footer-top .copy-fallback { right: auto; left: 0; }
   .hero { gap: 20px; padding-block: 32px; }
   .positioning { font-size: 18px; line-height: 28px; }
   .work { padding-block: 40px 64px; }

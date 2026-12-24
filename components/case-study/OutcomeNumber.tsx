@@ -59,16 +59,19 @@ const MOTIONS: Record<OutcomeNumberProps['motion'], {
     ],
   },
   settle: {
-    start: 0, duration: 320, stagger: 60,
+    start: 0, duration: 760, stagger: 130, lands: 0.6,
     frames: [
-      { offset: 0, transform: 'translateY(14px)', easing: EASE_OUT },
-      { offset: 1, transform: 'translateY(0)' },
+      { offset: 0, transform: 'translateY(.9em) scale(.9, 1.25)', easing: EASE_OUT },
+      { offset: 0.36, transform: 'translateY(-.4em) scale(.96, 1.08)', easing: FALL },
+      { offset: 0.6, transform: 'translateY(0) scale(1.15, .78)', easing: EASE_OUT },
+      { offset: 0.8, transform: 'translateY(0) scale(.98, 1.04)', easing: 'ease-in-out' },
+      { offset: 1, transform: 'translateY(0) scale(1, 1)' },
     ],
   },
 };
 
 /**
- * A result that animates once when it is on screen, e.g. 15% → 0%.
+ * A result that animates when it is well into view, e.g. 15% → 0%, and again when pointed at.
  * The page is sent with the finished number, so it reads correctly without JavaScript,
  * in print, and with reduced motion. The animation only plays on top of it.
  */
@@ -123,8 +126,17 @@ export function OutcomeNumber({ before, after, motion, children }: OutcomeNumber
       if (!entry.isIntersecting) return;
       observer.disconnect();
       animations.forEach((animation) => animation.play());
-    }, { threshold: 0.8 });
+    }, { threshold: 0.8, rootMargin: '0px 0px -25% 0px' }); // Not until it is clear of the bottom quarter of the screen.
     observer.observe(value);
+
+    // Pointing at the result plays it again.
+    const result = value.parentElement!;
+    const replay = (event: PointerEvent) => {
+      if (event.pointerType === 'mouse' && animations.every((animation) => animation.playState === 'finished')) {
+        animations.forEach((animation) => animation.play());
+      }
+    };
+    result.addEventListener('pointerenter', replay);
 
     // Print the finished number, even if the reader never scrolled to it.
     const finish = () => animations.forEach((animation) => animation.finish());
@@ -132,6 +144,7 @@ export function OutcomeNumber({ before, after, motion, children }: OutcomeNumber
 
     return () => {
       observer.disconnect();
+      result.removeEventListener('pointerenter', replay);
       window.removeEventListener('beforeprint', finish);
       animations.forEach((animation) => animation.cancel());
     };

@@ -42,7 +42,7 @@ export function BiasDemo() {
       if (!entry.isIntersecting) return;
       observer.disconnect();
       play();
-    }, { threshold: 0.6 });
+    }, { threshold: 0.6, rootMargin: '0px 0px -15% 0px' });
 
     observer.observe(demo);
     demo.addEventListener('animationend', onEnd);

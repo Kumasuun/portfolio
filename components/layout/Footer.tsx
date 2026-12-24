@@ -1,3 +1,4 @@
+import { CopyEmailButton } from '@/components/ui/CopyEmailButton';
 import { OptionalLink } from '@/components/ui/OptionalLink';
 import { Wordmark } from '@/components/ui/Wordmark';
 import { site } from '@/data/portfolio';
@@ -7,7 +8,7 @@ export function Footer() {
     <footer id="contact" className="site-footer">
       <div className="footer-top">
         <p>{site.availability}</p>
-        <a className="footer-cta" href={`mailto:${site.email}`}>Get in touch</a>
+        <CopyEmailButton email={site.email} label="Get in touch" className="footer-cta" />
       </div>
       <Wordmark />
       <div className="footer-bottom">

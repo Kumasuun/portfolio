@@ -13,7 +13,7 @@ export function ProjectOutcomes({ outcomes }: { outcomes: Project['outcomes'] })
       if (!entry.isIntersecting) return;
       observer.disconnect(); // Stop watching, so it never draws a second time.
       setSeen(true);
-    }, { threshold: 0.6 });
+    }, { threshold: 0.6, rootMargin: '0px 0px -15% 0px' });
     observer.observe(ref.current!);
     return () => observer.disconnect();
   }, []);
