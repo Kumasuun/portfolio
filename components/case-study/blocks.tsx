@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import type { ReactNode } from 'react';
+import { OutcomeNumber, type OutcomeNumberProps } from '@/components/case-study/OutcomeNumber';
 import { RecordingVideo } from '@/components/case-study/RecordingVideo';
 import { images, type ImageName } from '@/content/images';
 
@@ -110,14 +111,16 @@ export function Reasoning({ problem, judgement, wide }: { problem: ReactNode; ju
   );
 }
 
-export function Outcome({ label = 'Outcome', value, huge, children }: {
-  label?: string; value?: string; huge?: boolean; children: ReactNode;
+/** With `number`, the text becomes the number's caption, unless the number has a caption of its own. */
+export function Outcome({ label = 'Outcome', number, children }: {
+  label?: string; number?: Omit<OutcomeNumberProps, 'children'> & { caption?: string }; children: ReactNode;
 }) {
+  const { caption, ...animated } = number ?? {};
   return (
     <div className="cs-outcome">
       <p className="label">{label}</p>
-      {value && <p className={huge ? 'cs-outcome-value is-huge' : 'cs-outcome-value'}>{value}</p>}
-      <p className={value ? 'cs-outcome-text' : 'cs-outcome-statement'}>{children}</p>
+      {number && <OutcomeNumber {...(animated as typeof number)}>{caption ?? children}</OutcomeNumber>}
+      {(!number || caption) && <p className="cs-outcome-statement">{children}</p>}
     </div>
   );
 }

@@ -55,7 +55,7 @@ export function Testamy() {
               problem="Candidates were registering as employers by mistake, and support categories were read differently from how the business intended."
               judgement="I separated the candidate and employer journeys and organised support categories around what users were trying to do, not internal classifications."
             />
-            <Outcome value="15% → 0%">Wrong-account signups after separating the journeys, in the 3 months post-update.</Outcome>
+            <Outcome number={{ before: '15%', after: '0%', motion: 'drop' }}>Wrong-account signups after separating the journeys, in the 3 months post-update.</Outcome>
           </Decision>
 
           <Decision id="ai-assists" eyebrow="Decision 02" title="AI’s attempt to help had become frustrating.">
@@ -66,7 +66,7 @@ export function Testamy() {
                   problem="Candidates found repetitive AI interview questions frustrating."
                   judgement="Candidate feedback was divided. Some valued the opportunity to elaborate, while others found repeated questions frustrating. I capped AI follow-ups at two to balance interview depth with candidate comfort. I also introduced informed consent and assessment recovery, while keeping hiring decisions in human hands."
                 />
-                <Outcome value="70%">of surveyed candidates preferred fewer AI follow-ups.</Outcome>
+                <Outcome number={{ after: '70%', motion: 'settle' }}>of surveyed candidates preferred fewer AI follow-ups.</Outcome>
               </div>
             </Columns>
           </Decision>
@@ -81,12 +81,11 @@ export function Testamy() {
                 problem="Candidates contacted support to find out their status, missed important emails, and sometimes bypassed Testamy to contact employers after distressing rejection messages."
                 judgement="I mapped the candidate journey to identify what information candidates needed and when, without overwhelming them or leaving them uncertain. I brought email updates into the app to encourage engagement, personalised communications and introduced feedback deadlines to prevent indefinite waiting."
               />
-              <Outcome value="75% → 35%">of support enquiries related to candidate uncertainty. Candidates still contacted employers directly.</Outcome>
+              <Outcome number={{ before: '75%', after: '35%', motion: 'sink' }}>of support enquiries related to candidate uncertainty. Candidates still contacted employers directly.</Outcome>
             </Columns>
           </Decision>
 
           <Decision id="value" eyebrow="Decision 04" title="Balancing monetisation with candidate trust." spaced>
-            <Outcome value="300" huge>payments in the first month, helped by the ₦1,000 price and a repositioned offer.</Outcome>
             <Columns layout="pair">
               <Figure image="testamy/results-before" alt="Original screen offering results for five dollars with no context" caption="Before: an immediate paid-results prompt." sizes="(max-width: 599px) 100vw, 508px" />
               <Figure image="testamy/results-after" alt="Application insights screen listing what the report includes before asking for payment" caption="After: reconsidered timing, ₦1,000 price. Insights locked screen." sizes="(max-width: 599px) 100vw, 508px" />
@@ -96,7 +95,7 @@ export function Testamy() {
                 problem="Candidate Insights launched without a single purchase. It was unclear whether candidates found it too expensive or simply didn’t see enough value in it."
                 judgement="The team agreed to lower the price, but I felt timing mattered too. I suggested testing where and when we introduced the offer, so candidates could better understand its value when it was most relevant to them."
               />
-              <Outcome value="0 → 300">Payments post-update</Outcome>
+              <Outcome number={{ before: '0', after: '300', motion: 'jump' }}>Payments post-update</Outcome>
             </Columns>
           </Decision>
         </div>

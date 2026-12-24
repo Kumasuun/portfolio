@@ -97,7 +97,9 @@ export function BiasDetection() {
                 problem="A dictionary flags a word wherever it appears: “strong” in “strong communication skills”, even “fit” inside “benefits”."
                 judgement="I paired dictionary matching with a BERT model that reads surrounding context, as two separate paths, so users always see exactly which words were matched."
               />
-              <Outcome label="Design outcome">Context helped, but modestly: false alarms fell from 98% to 89%.</Outcome>
+              <Outcome label="Design outcome" number={{ before: '98%', after: '89%', motion: 'nudge', caption: 'false alarms, a modest improvement' }}>
+                Context helped, but modestly: false alarms fell from 98% to 89%.
+              </Outcome>
             </Columns>
           </Decision>
 
