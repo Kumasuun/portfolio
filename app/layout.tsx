@@ -27,6 +27,9 @@ const arrows = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://www.kimberlyukura.com'), // Lets shared links find the preview image (opengraph-image.png).
+  openGraph: { type: 'website', siteName: 'Kimberly Ukura' },
+  twitter: { card: 'summary_large_image' },
   title: { default: 'Kimberly Ukura — AI Product Designer', template: '%s — Kimberly Ukura' },
   description:
     'AI product designer. Humans first, always. I care about building trust so people and AI can work well together.',
