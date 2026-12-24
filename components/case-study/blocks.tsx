@@ -68,8 +68,7 @@ export function Metrics({ items, columns = 3 }: {
       {items.map((item) => (
         <li key={item.text}>
           {item.label && <p className="label">{item.label}</p>}
-          <p className="cs-metric-value">{item.value}</p>
-          <p className="cs-small">{item.text}</p>
+          <OutcomeNumber metric after={item.value} motion="settle">{item.text}</OutcomeNumber>
         </li>
       ))}
     </ul>

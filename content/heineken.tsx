@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import { Columns, Decision, Facts, Figure, LinedRows, Metrics, Note, Outcome, Reasoning, Recording, Row, Section } from '@/components/case-study/blocks';
+import { Highlight } from '@/components/case-study/Highlight';
 import { ProductShowcase, type Screen } from '@/components/case-study/ProductShowcase';
 
 const stages = [
@@ -53,6 +54,7 @@ export function Heineken() {
       </section>
 
       <Section
+        compact
         id="challenge"
         title="A warning is only useful if engineers know when to trust it."
         lead="Acting on an unreliable warning could interrupt production unnecessarily. Ignoring a genuine warning could lead to costly downtime. I wanted to understand how design could help engineers navigate both risks."
@@ -76,8 +78,8 @@ export function Heineken() {
         </div>
       </Section>
 
-      <Section id="decisions" title="Four decisions that shaped how engineers could trust the system." intro="I explored how design could guide attention, explain priorities, communicate uncertainty and help engineers verify outcomes.">
-        <div className="cs-decisions is-medium">
+      <Section compact id="decisions" title="Four decisions that shaped how engineers could trust the system." intro="I explored how design could guide attention, explain priorities, communicate uncertainty and help engineers verify outcomes.">
+        <div className="cs-decisions is-roomy">
           <Decision id="attention" eyebrow="Decision 01 · Human attention and cognitive load" title="What deserves an engineer’s attention first?">
             <Figure image="heineken/layers" alt="Dashboard layers: health figures at the top, alerts and maintenance in the middle, trends below" caption="Three layers direct attention from overall plant health to the detail behind a warning." />
             <Columns layout="steps">
@@ -90,7 +92,7 @@ export function Heineken() {
                 problem="With hundreds of sensor readings competing for attention, an important warning could easily get lost in the noise."
                 judgement="I prioritised critical alerts and plant health information so engineers could identify emerging risks without having to interpret every sensor reading individually."
               />
-              <Outcome label="Design outcome">A dashboard that directs attention towards potential risks while keeping supporting information accessible.</Outcome>
+              <Outcome label="Design outcome">A dashboard that <Highlight>directs attention towards potential risks</Highlight> while keeping supporting information accessible.</Outcome>
             </Columns>
           </Decision>
 
@@ -103,7 +105,7 @@ export function Heineken() {
               problem="A critical label communicates urgency, but it gives engineers little reason to trust the priority assigned to it."
               judgement="I proposed prioritising alerts using sensor severity, production impact and changes over time. I wanted engineers to understand the reasoning behind a warning and have a basis for questioning it."
             />
-            <Outcome label="Design outcome">A proposed prioritisation framework based on three explicit criteria.</Outcome>
+            <Outcome label="Design outcome">A proposed prioritisation framework based on <Highlight>three explicit criteria</Highlight>.</Outcome>
           </Decision>
 
           <Decision id="understanding" eyebrow="Decision 03 · Communicating uncertainty" title="An alert is not a diagnosis.">
@@ -122,7 +124,7 @@ export function Heineken() {
                 problem="A rising temperature could indicate several different problems. Presenting a single explanation as certain could lead engineers towards the wrong intervention."
                 judgement="I deliberately labelled the root cause as unconfirmed. I wanted engineers to examine the sensor readings, review previous alerts and exercise their own judgement before deciding how to respond."
               />
-              <Outcome label="Design outcome">A clear distinction between a detected anomaly and a confirmed equipment fault.</Outcome>
+              <Outcome label="Design outcome">A <Highlight>clear distinction</Highlight> between a detected anomaly and a confirmed equipment fault.</Outcome>
             </Columns>
           </Decision>
 
@@ -145,13 +147,14 @@ export function Heineken() {
                 problem="A maintenance task could be marked as complete while the underlying equipment issue remained unresolved."
                 judgement="I separated maintenance completion from effectiveness so engineers could check whether the intervention actually improved machine performance. I also accounted for cases where evidence was inconclusive or still pending."
               />
-              <Outcome label="Design outcome">A completed task and a verified result became two distinct, visible outcomes.</Outcome>
+              <Outcome label="Design outcome">A completed task and a verified result became <Highlight>two distinct, visible outcomes</Highlight>.</Outcome>
             </Columns>
           </Decision>
         </div>
       </Section>
 
       <Section
+        compact
         id="oversight"
         title="Where should automation stop?"
         lead="I wanted the system to help engineers investigate risk without taking professional judgement out of their hands. That meant being deliberate about which responsibilities belonged to the system and which remained with people."
@@ -167,12 +170,12 @@ export function Heineken() {
         </div>
       </Section>
 
-      <Section id="experience" title="From machine signals to meaningful decisions." intro="I brought monitoring, diagnostics, maintenance planning and verification together in an interactive prototype, exploring how engineers could investigate warnings, decide how to respond and review the results.">
+      <Section compact id="experience" title="From machine signals to meaningful decisions." intro="I brought monitoring, diagnostics, maintenance planning and verification together in an interactive prototype, exploring how engineers could investigate warnings, decide how to respond and review the results.">
         <ProductShowcase screens={screens} note="Interactive prototype using illustrative operational data." />
         <Recording poster="heineken/walkthrough" video="/videos/heineken.mp4" alt="Screen recording: an engineer opens the motor overheating alert, then reviews the diagnostics for Conveyor 235" caption="From a critical alert to the evidence behind it." />
       </Section>
 
-      <Section id="impact" title="A research-led foundation for proactive maintenance.">
+      <Section compact id="impact" title="A research-led foundation for proactive maintenance.">
         <div className="cs-rows">
           <Row label="Judges’ feedback">
             <blockquote>“Good understanding and research of Condition Based Monitoring systems”</blockquote>
@@ -182,7 +185,7 @@ export function Heineken() {
         </div>
       </Section>
 
-      <Section id="reflection" title="Designing for when the system gets it wrong.">
+      <Section compact id="reflection" title="Designing for when the system gets it wrong.">
         <div className="cs-prose">
           <p>One question stayed with me throughout this project. What happens when the system raises a warning that turns out to be wrong?</p>
           <p>Repeated false alarms could make engineers dismiss future warnings, while excessive confidence in predictions could discourage independent investigation.</p>

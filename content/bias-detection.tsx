@@ -1,5 +1,6 @@
 import { Columns, Decision, Facts, Figure, Labelled, Metrics, Note, Recording, Section } from '@/components/case-study/blocks';
 import { OutcomeNumber } from '@/components/case-study/OutcomeNumber';
+import { Highlight } from '@/components/case-study/Highlight';
 import type { ImageName } from '@/content/images';
 
 const gaps: { image: ImageName; alt: string; title: string; text: string }[] = [
@@ -115,7 +116,7 @@ export function BiasDetection() {
             </Columns>
             <Figure image="bias/fairness-index" scroll alt="A list of flagged words becomes a Fairness Index with bars for gender inclusivity, equity of opportunity, cultural inclusivity and accessibility. Illustrative layout, not measured scores." />
             <div className="cs-rule">
-              <Labelled label="Outcome">Testing pushed this further: I changed the score from how biased an advert was to how inclusive it is (Iteration 2, below).</Labelled>
+              <Labelled label="Outcome">Testing pushed this further: I changed the score from how biased an advert was to <Highlight>how inclusive it is</Highlight> (Iteration 2, below).</Labelled>
             </div>
           </Decision>
 
@@ -124,7 +125,7 @@ export function BiasDetection() {
             <Columns layout="thirds">
               <Labelled label="The problem">People won’t trust or act on a flag they don’t understand.</Labelled>
               <Labelled label="My judgement">Each flag shows its bias category, a short reason and an inclusive alternative, instead of an unexplained AI decision.</Labelled>
-              <Labelled label="Outcome">In testing, participants stopped to read the explanations rather than skipping past them, and asked for even more context.</Labelled>
+              <Labelled label="Outcome">In testing, participants <Highlight>stopped to read the explanations</Highlight> rather than skipping past them, and asked for even more context.</Labelled>
             </Columns>
           </Decision>
 
@@ -133,7 +134,7 @@ export function BiasDetection() {
             <Columns layout="thirds">
               <Labelled label="The problem">Some flagged terms are genuine job requirements. Only the writer knows the role.</Labelled>
               <Labelled label="My judgement">Every suggestion can be accepted or ignored. Nothing in the advert changes unless the writer chooses it.</Labelled>
-              <Labelled label="Outcome">Keeping people in control proved essential once testing showed how often the AI flags acceptable wording.</Labelled>
+              <Labelled label="Outcome"><Highlight>Keeping people in control</Highlight> proved essential once testing showed how often the AI flags acceptable wording.</Labelled>
             </Columns>
           </Decision>
         </div>
@@ -166,7 +167,7 @@ export function BiasDetection() {
             <Figure image="bias/score-reframed" scroll alt="The score changes from “9% bias” to “91% fair and inclusive”, with a Fairness Index and a suggested replacement" />
             <Columns layout="halves">
               <Labelled label="What I observed">Showing how biased an advert was put the focus on failure, the defensive reaction this tool was meant to avoid.</Labelled>
-              <Labelled label="What I changed">I reframed the score to show how inclusive the advert is, so the same result reads as progress to build on.</Labelled>
+              <Labelled label="What I changed">I reframed the score to show how inclusive the advert is, so the same result reads as <Highlight>progress to build on</Highlight>.</Labelled>
             </Columns>
           </Decision>
         </div>
