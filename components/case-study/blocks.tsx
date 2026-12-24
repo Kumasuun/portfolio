@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import type { ReactNode } from 'react';
+import { RecordingVideo } from '@/components/case-study/RecordingVideo';
 import { images, type ImageName } from '@/content/images';
 
 /** Building blocks shared by every case study, so all three pages stay visually consistent. */
@@ -45,15 +46,14 @@ export function Figure({ image, alt, caption, scroll, sizes = '(max-width: 1099p
   );
 }
 
-/** Shows the still from Figma until a `video` file is added, then plays the recording on a loop. */
+/** A silent, looping screen recording. The poster image shows until the video is ready. */
 export function Recording({ poster, alt, caption, video }: {
-  poster: ImageName; alt: string; caption: string; video?: string;
+  poster: ImageName; alt: string; caption: string; video: string;
 }) {
-  if (!video) return <Figure image={poster} alt={alt} caption={caption} />;
   const [src, width, height] = images[poster];
   return (
     <figure className="cs-figure">
-      <video src={video} poster={src} width={width} height={height} aria-label={alt} autoPlay muted loop playsInline controls />
+      <RecordingVideo src={video} poster={src} width={width} height={height} label={alt} />
       <figcaption>{caption}</figcaption>
     </figure>
   );

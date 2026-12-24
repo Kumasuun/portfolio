@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { Columns, Decision, Facts, Figure, LinedRows, Metrics, Note, Outcome, Reasoning, Row, Section } from '@/components/case-study/blocks';
+import { Columns, Decision, Facts, Figure, LinedRows, Metrics, Note, Outcome, Reasoning, Recording, Row, Section } from '@/components/case-study/blocks';
 import { ProductShowcase, type Screen } from '@/components/case-study/ProductShowcase';
 
 const stages = [
@@ -169,6 +169,7 @@ export function Heineken() {
 
       <Section id="experience" title="From machine signals to meaningful decisions." intro="I brought monitoring, diagnostics, maintenance planning and verification together in an interactive prototype, exploring how engineers could investigate warnings, decide how to respond and review the results.">
         <ProductShowcase screens={screens} note="Interactive prototype using illustrative operational data." />
+        <Recording poster="heineken/walkthrough" video="/videos/heineken.mp4" alt="Screen recording: an engineer opens the motor overheating alert, then reviews the diagnostics for Conveyor 235" caption="From a critical alert to the evidence behind it." />
       </Section>
 
       <Section id="impact" title="A research-led foundation for proactive maintenance.">

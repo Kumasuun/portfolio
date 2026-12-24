@@ -16,7 +16,7 @@ export const images = {
   'bias/stage-design': ['/images/bias/stage-design.webp', 480, 288],
   'bias/stage-research': ['/images/bias/stage-research.webp', 480, 288],
   'bias/stage-testing': ['/images/bias/stage-testing.webp', 480, 288],
-  'bias/walkthrough': ['/images/bias/walkthrough.webp', 2064, 1372],
+  'bias/walkthrough': ['/images/bias/walkthrough.webp', 1600, 1064],
   'heineken/alerts': ['/images/heineken/alerts.webp', 915, 783],
   'heineken/completion': ['/images/heineken/completion.webp', 1016, 230],
   'heineken/critical-alert': ['/images/heineken/critical-alert.webp', 1858, 332],
@@ -31,6 +31,7 @@ export const images = {
   'heineken/screen-history': ['/images/heineken/screen-history.webp', 1032, 793],
   'heineken/screen-overview': ['/images/heineken/screen-overview.webp', 1136, 873],
   'heineken/screen-schedule': ['/images/heineken/screen-schedule.webp', 1032, 793],
+  'heineken/walkthrough': ['/images/heineken/walkthrough.webp', 1600, 1064],
   'testamy/applications-after': ['/images/testamy/applications-after.webp', 1016, 890],
   'testamy/applications-before': ['/images/testamy/applications-before.webp', 1016, 890],
   'testamy/dashboard': ['/images/testamy/dashboard.webp', 2064, 1468],
@@ -39,7 +40,7 @@ export const images = {
   'testamy/results-before': ['/images/testamy/results-before.webp', 1016, 556],
   'testamy/signup-after': ['/images/testamy/signup-after.webp', 1016, 612],
   'testamy/signup-before': ['/images/testamy/signup-before.webp', 1016, 612],
-  'testamy/walkthrough': ['/images/testamy/walkthrough.webp', 2064, 1372],
+  'testamy/walkthrough': ['/images/testamy/walkthrough.webp', 1082, 720],
 } as const;
 
 export type ImageName = keyof typeof images;

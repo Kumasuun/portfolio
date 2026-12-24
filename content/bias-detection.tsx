@@ -124,7 +124,7 @@ export function BiasDetection() {
           </Decision>
 
           <Decision id="assistant" eyebrow="Decision 04" title="An assistant, not an authority">
-            <Recording poster="bias/walkthrough" alt="The Hire Right prototype on a laptop, showing a history of job adverts with their scores" caption="The interactive high-fidelity prototype." />
+            <Recording poster="bias/walkthrough" video="/videos/bias-detection.mp4" alt="Screen recording: a job advert is checked and each suggested replacement is accepted, raising the score to 100% fair and inclusive" caption="The interactive high-fidelity prototype." />
             <Columns layout="text-outcome">
               <Reasoning
                 problem="Some flagged terms are genuine job requirements. Only the writer knows the role."
