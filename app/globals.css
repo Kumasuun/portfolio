@@ -29,11 +29,17 @@ section[id] { scroll-margin-top: var(--header-height); }
 /* Header */
 .site-header { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; height: var(--header-height); padding: 0 calc(var(--gutter) - 6px) 0 var(--gutter); background: var(--color-surface); }
 .site-name { font-size: 16px; font-weight: 500; }
-.site-nav { display: flex; align-items: center; gap: 20px; }
+.site-nav { position: relative; display: flex; align-items: center; gap: 20px; }
 .nav-link { display: block; padding: 4px 6px; border-radius: 4px; font-size: 14px; line-height: 18px; transition: background-color .2s ease-out; }
 a.nav-link:hover, button.nav-link:hover { background: var(--color-hover); }
 .nav-link[aria-current] { position: relative; font-weight: 500; }
 .nav-link[aria-current]::after { content: ''; position: absolute; left: 6px; right: 6px; bottom: 0; height: 2px; background: var(--color-ink); }
+/* Home page: one shared line, 1px wide and stretched to fit, replaces the line each link would draw. */
+.nav-underline { position: absolute; left: 0; bottom: 0; width: 1px; height: 2px; background: var(--color-ink); transform-origin: 0 0; opacity: 0; transition: opacity .25s ease-out; }
+.nav-underline[data-visible='true'] { opacity: 1; }
+.nav-underline[data-slide='true'] { transition: opacity .25s ease-out, transform .25s ease-out; }
+.site-nav[data-home='true'] .nav-link[aria-current] { font-weight: 400; }
+.site-nav[data-home='true'] .nav-link[aria-current]::after { content: none; }
 .menu-button { display: none; }
 .copy-email { position: relative; }
 /* Both labels share the button. "Copied ✓" sits on top, so it never changes the width. */
@@ -50,6 +56,9 @@ a.nav-link:hover, button.nav-link:hover { background: var(--color-hover); }
 .hero { display: flex; flex-direction: column; gap: 28px; padding: 40px var(--gutter); }
 .hero h1 { font-size: 128px; font-weight: 500; letter-spacing: -.03em; line-height: 163px; }
 .positioning { font-size: 22px; line-height: 32px; }
+/* The line is a background, so it never moves the text. Its normal state is finished; the animation only plays the drawing. */
+.hero-underline { padding-bottom: 1px; background: linear-gradient(var(--color-outcome), var(--color-outcome)) no-repeat 0 100% / 100% 3px; animation: draw-line .5s ease-out .3s backwards; }
+@keyframes draw-line { from { background-size: 0 3px; } }
 
 /* Work */
 .work { padding: 56px var(--gutter) 96px; }
@@ -147,6 +156,7 @@ a.project-link::after { content: ''; position: absolute; inset: 0; border-radius
   .site-header[data-open='true'] .menu-button { border-color: var(--color-ink); }
   .site-nav { display: none; position: absolute; inset: 100% 0 auto; z-index: -1; flex-direction: column; align-items: stretch; gap: 0; padding: 0 10px 16px; background: var(--color-paper); border-bottom: 1px solid var(--color-line); }
   .site-nav[data-open='true'] { display: flex; animation: slide-down .25s ease-out; }
+  .nav-underline { display: none; }
   .nav-link { width: 100%; padding: 16px 6px; font-size: 18px; line-height: 24px; text-align: left; }
   .nav-link[aria-current]::after { left: 0; right: auto; top: 18px; bottom: 18px; width: 2px; height: auto; }
   .copy-done { justify-content: flex-start; padding: inherit; }

@@ -1,4 +1,5 @@
 import { Columns, Decision, Facts, Figure, Labelled, Metrics, Note, Recording, Section } from '@/components/case-study/blocks';
+import { OutcomeNumber } from '@/components/case-study/OutcomeNumber';
 import type { ImageName } from '@/content/images';
 
 const gaps: { image: ImageName; alt: string; title: string; text: string }[] = [
@@ -99,6 +100,7 @@ export function BiasDetection() {
               <Columns layout="visual-text">
                 <Figure image="bias/false-alarms" alt="False-alarm rate: BERT 0.89, whole-word dictionary 0.95, deployed dictionary 0.98, TF-IDF–LR 0.99" sizes="(max-width: 1099px) 100vw, 600px" />
                 <div className="cs-stack is-close">
+                  <OutcomeNumber before="98%" after="89%" motion="nudge">false alarms, a modest improvement</OutcomeNumber>
                   <Labelled label="Outcome">Testing on 139 live adverts showed context helped, but modestly: false alarms fell from <strong>98%</strong> to <strong>89%</strong>. BERT correctly ignored “William H Brown” (a company name) and “your opt-out will be invalid”, but still misread “Oriental Food Technical Coordinator”.</Labelled>
                   <p className="cs-body is-strong">What it taught me: AI alone won’t fix over-flagging. The interface has to help people judge.</p>
                 </div>

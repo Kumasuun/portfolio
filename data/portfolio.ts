@@ -19,10 +19,8 @@ export type Project = {
 export const site = {
   name: 'Kimberly Ukura',
   eyebrow: '4 years experience · Manchester, UK',
-  positioning: [
-    'AI product designer. Humans first, always.',
-    'I care about building trust so people and AI can work well together.',
-  ],
+  // The line above this one, "Humans first", is in components/sections/Hero.tsx because part of it is underlined.
+  positioning: 'I care about building trust so people and AI can work well together.',
   email: 'taciakimberly001@gmail.com',
   resumeUrl: null as string | null,
   linkedInUrl: 'https://www.linkedin.com/in/kimberly-ukura/',

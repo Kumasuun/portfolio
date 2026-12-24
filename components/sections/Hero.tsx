@@ -6,7 +6,8 @@ export function Hero() {
       <p className="label">{site.eyebrow}</p>
       <h1>{site.name}</h1>
       <div className="positioning">
-        {site.positioning.map((line) => <p key={line}>{line}</p>)}
+        <p>AI product designer. <span className="hero-underline">Humans first</span>, always.</p>
+        <p>{site.positioning}</p>
       </div>
     </section>
   );

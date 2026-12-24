@@ -82,8 +82,16 @@
 .cs-decision h3 { max-width: 670px; margin-top: 16px; font-size: 28px; font-weight: 500; line-height: 34px; }
 .cs-outcome { align-self: start; padding-top: 20px; border-top: 2px solid var(--color-ink); }
 .cs-outcome-value { margin-top: 10px; font-size: 64px; font-weight: 500; line-height: 1; }
-.cs-outcome-value.is-huge { font-size: 144px; }
 .cs-outcome-text { margin-top: 10px; font-size: 22px; font-weight: 500; line-height: 28px; }
+/* Finished look of the animated numbers. Each part scales from the text baseline, .846em down in Space Grotesk. */
+.outcome-number .cs-outcome-value { position: relative; }
+.outcome-before, .outcome-arrow, .outcome-part { display: inline-block; line-height: 1; }
+.outcome-before, .outcome-arrow { margin-right: .28em; color: var(--color-muted); font-size: .6em; }
+.outcome-arrow { margin-right: .45em; } /* Room for the next number to squash wide without touching the arrow. */
+.outcome-before { transform-origin: 0 .846em; }
+.outcome-part { transform-origin: 50% .846em; }
+.cs-stack > .outcome-number .cs-outcome-value { margin-top: 0; }
+.outcome-number + .cs-outcome-statement { margin-top: 24px; }
 .cs-outcome-statement { margin-top: 10px; font-size: 30px; font-weight: 500; line-height: 36px; }
 .cs-rule { padding-top: 20px; border-top: 2px solid var(--color-ink); }
 
@@ -215,7 +223,6 @@
   .cs-decision { gap: 24px; }
   .cs-decision h3 { font-size: 24px; line-height: 30px; }
   .cs-outcome-value { font-size: 52px; }
-  .cs-outcome-value.is-huge { font-size: 104px; }
   .cs-outcome-text { font-size: 19px; line-height: 26px; }
   .cs-outcome-statement { font-size: 22px; line-height: 29px; }
   .cs-stages { gap: 32px; }
