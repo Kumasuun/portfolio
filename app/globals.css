@@ -186,17 +186,16 @@ a.project-link::after { content: ''; position: absolute; inset: 0; border-radius
   .tools ul { flex: 1; flex-wrap: wrap; min-width: 0; gap: 24px 0; }
 }
 
-/* Cartoon cursor: an arrow, or a hand over things you can click. Turn it off with `customCursor` in data/portfolio.ts. */
-.hand { position: fixed; top: 0; left: 0; z-index: 100; width: 0; height: 0; pointer-events: none; user-select: none; visibility: hidden; }
-.hand[data-shown='true'] { visibility: visible; }
+/* Cartoon cursor: one arrow everywhere. Turn it off with `customCursor` in data/portfolio.ts. */
+.arrow-cursor { position: fixed; top: 0; left: 0; z-index: 100; width: 0; height: 0; pointer-events: none; user-select: none; visibility: hidden; }
+.arrow-cursor[data-shown='true'] { visibility: visible; }
 /* Tilt, size and squash all turn around the tip, so it stays exactly on the pointer. */
-.hand-drawing { position: absolute; width: 0; height: 0; transform-origin: 0 0; will-change: transform; }
-.hand-drawing svg { position: absolute; top: 0; left: 0; overflow: visible; }
-.hand[data-shape='arrow'] .hand-pointing, .hand[data-shape='hand'] .hand-arrow { display: none; }
-.hand-burst { position: absolute; top: -1px; left: -1px; overflow: visible; }
-.hand-line { opacity: 0; transform-origin: 0 0; }
-.hand-label { position: absolute; top: 52px; left: 118px; padding: 6px 12px; border-radius: 4px; background: var(--color-ink); color: var(--color-paper); font-size: 14px; font-weight: 500; line-height: 18px; white-space: nowrap; opacity: 0; transition: opacity .15s ease-out; }
-.hand[data-label='true'] .hand-label { opacity: 1; }
-.hand[data-side='left'] .hand-label { left: auto; right: 24px; }
-/* data-hand is only present while the hand is on screen. Without it, the system pointer is untouched. */
-html[data-hand], html[data-hand] * { cursor: none !important; }
+.arrow-drawing { position: absolute; width: 0; height: 0; transform-origin: 0 0; will-change: transform; }
+.arrow-drawing svg { position: absolute; top: 0; left: 0; overflow: visible; }
+.arrow-burst { position: absolute; top: -1px; left: -1px; overflow: visible; }
+.arrow-line { opacity: 0; transform-origin: 0 0; }
+.arrow-label { position: absolute; top: 52px; left: 68px; padding: 6px 12px; border-radius: 4px; background: var(--color-ink); color: var(--color-paper); font-size: 14px; font-weight: 500; line-height: 18px; white-space: nowrap; opacity: 0; transition: opacity .15s ease-out; }
+.arrow-cursor[data-label='true'] .arrow-label { opacity: 1; }
+.arrow-cursor[data-side='left'] .arrow-label { left: auto; right: 14px; }
+/* data-arrow is only present while the arrow is on screen. Without it, the system pointer is untouched. */
+html[data-arrow], html[data-arrow] * { cursor: none !important; }

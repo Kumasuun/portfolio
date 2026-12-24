@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
-import { HandCursorLoader } from '@/components/ui/HandCursorLoader';
+import { ArrowCursorLoader } from '@/components/ui/ArrowCursorLoader';
 import { site } from '@/data/portfolio';
 import '@/styles/tokens.css';
 import './globals.css';
@@ -37,7 +37,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en-GB" data-scroll-behavior="smooth" className={`${spaceGrotesk.variable} ${arrows.variable}`}>
       <body>
         {children}
-        {site.customCursor && <HandCursorLoader />}
+        {site.customCursor && <ArrowCursorLoader />}
       </body>
     </html>
   );
