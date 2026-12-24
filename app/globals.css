@@ -121,8 +121,13 @@ a.project-link::after { content: ''; position: absolute; inset: 0; border-radius
 
 /* Beyond the work */
 .beyond { padding: var(--section-y) var(--gutter); }
-.event-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 24px; margin-top: 40px; }
+.event-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 40px 24px; margin-top: 40px; }
 .event-grid img { width: 100%; aspect-ratio: 421 / 360; object-fit: cover; border-radius: var(--radius-image); }
+/* First row: three equal photos. Second row: the Northern UX photo is wide, so the audience fits, between two narrower ones. */
+.event-grid figure { grid-column: span 4; }
+.event-grid figure:nth-child(n + 4) { grid-column: span 3; }
+.event-grid figure:nth-child(5) { grid-column: span 6; }
+.event-grid figure:nth-child(n + 4) img { height: 25vw; aspect-ratio: auto; }
 .event-grid figcaption { margin-top: 24px; font-size: 14px; font-weight: 500; line-height: 18px; }
 
 /* Footer */
@@ -151,7 +156,12 @@ a.project-link::after { content: ''; position: absolute; inset: 0; border-radius
   .project-description { margin-top: 16px; }
   .project-outcomes { margin-top: 24px; }
   .about { grid-template-columns: 1fr; gap: 64px; }
-  .event-grid { grid-template-columns: repeat(2, 1fr); }
+  .event-grid { grid-template-columns: repeat(6, 1fr); }
+  .event-grid figure, .event-grid figure:nth-child(4) { grid-column: span 3; }
+  .event-grid figure:nth-child(4) img { height: auto; aspect-ratio: 421 / 360; }
+  .event-grid figure:nth-child(5) { grid-column: span 4; }
+  .event-grid figure:nth-child(6) { grid-column: span 2; }
+  .event-grid figure:nth-child(n + 5) img { height: 36vw; }
   .wordmark { margin-block: 48px 96px; }
 }
 
@@ -180,6 +190,9 @@ a.project-link::after { content: ''; position: absolute; inset: 0; border-radius
   .about-intro h2 { font-size: 34px; line-height: 40px; }
   .testimonial blockquote { gap: 24px; font-size: 20px; line-height: 30px; }
   .event-grid { grid-template-columns: 1fr; gap: 32px; }
+  .event-grid figure:nth-child(n) { grid-column: auto; }
+  .event-grid figure:nth-child(n) img { height: auto; aspect-ratio: 421 / 360; }
+  .event-grid figure:nth-child(5) img { aspect-ratio: 1653 / 924; }
   .event-grid figcaption { margin-top: 12px; }
   .site-footer { padding-block: 56px 32px; }
   .footer-top { flex-direction: column; align-items: flex-start; }
