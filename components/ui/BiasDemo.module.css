@@ -1,0 +1,58 @@
+/*
+ * Positions come from the Figma thumbnail, which is 733 units wide. --u is one of
+ * those units at the current size, so everything stays lined up as the image resizes.
+ *
+ * Timeline (each step is under 600ms):
+ *      0ms  highlight "dominate"       500ms
+ *    500ms  show the suggestion        500ms
+ *   1000ms  move the cursor to Accept  550ms
+ *   1550ms  click, then swap the word  550ms
+ */
+.demo { --u: calc(100cqw / 733); position: absolute; inset: 0; container-type: size; pointer-events: none; font-weight: 500; }
+.demo > *, .card, .pointer { position: absolute; }
+
+/* Everything is hidden until the demo plays. */
+.highlight, .newWord, .resolved, .card, .pointer { opacity: 0; }
+
+/* Step 1 */
+.highlight { left: calc(295.3 * var(--u)); top: calc(148.6 * var(--u)); width: calc(25 * var(--u)); height: calc(9.4 * var(--u)); border: max(1px, calc(1 * var(--u))) solid #0497ad; border-radius: calc(1.5 * var(--u)); background: rgb(4 151 173 / 28%); }
+
+/* Step 2: em sizes, with a minimum, so the card stays readable on phones */
+.popover { left: calc(308 * var(--u)); top: calc(163 * var(--u)); font-size: max(10px, calc(14 * var(--u))); }
+.card { left: -6.2em; width: 12.4em; padding: .8em .9em; border: 1px solid #dbdbdb; border-radius: .6em; background: #fff; box-shadow: 0 .6em 1.8em rgb(18 18 18 / 18%); color: #313536; line-height: 1.4; white-space: nowrap; transform-origin: 50% 0; }
+.card p + p { margin-top: .6em; }
+.chip { display: inline-block; padding: .1em .5em; border-radius: .25em; background: #d9d9d9; color: #090909; }
+.accept { display: inline-block; margin-left: -.3em; padding: .1em .3em; border-radius: .25em; color: #16712d; }
+.dismiss { margin-left: .8em; color: #767373; }
+
+/* Step 3: the tip of the arrow is at its top left */
+.pointer { left: -3.6em; top: 3.7em; width: 1.15em; height: auto; overflow: visible; }
+
+/* Step 4 */
+.newWord { left: calc(295.3 * var(--u)); top: calc(148.6 * var(--u)); display: grid; place-items: center; width: calc(25 * var(--u)); height: calc(9.4 * var(--u)); padding-top: calc(2.1 * var(--u)); border-radius: calc(1.5 * var(--u)); background: #c5f0d6; color: #14532d; font-size: calc(5.33 * var(--u)); line-height: 1; }
+.resolved { left: calc(504 * var(--u)); top: calc(297 * var(--u)); width: calc(131 * var(--u)); height: calc(37.5 * var(--u)); padding-top: calc(1.4 * var(--u)); background: #fff; color: #313536; font-size: calc(4.67 * var(--u)); line-height: 1.4; }
+.resolved b { display: inline-block; width: calc(33 * var(--u)); padding-left: calc(1 * var(--u)); color: #16712d; font-weight: 500; }
+
+.demo[data-state='playing'] .highlight { animation: highlight .5s ease-out both, leave .2s 1.75s ease-in forwards; }
+.demo[data-state='playing'] .card { animation: open .5s .5s cubic-bezier(.2, .9, .3, 1.15) both, leave .2s 1.75s ease-in forwards; }
+.demo[data-state='playing'] .pointer { animation: travel .55s 1s cubic-bezier(.45, 0, .2, 1) both, press .2s 1.55s ease-in-out, leave .2s 1.75s ease-in forwards; }
+.demo[data-state='playing'] .accept { animation: pressed .2s 1.55s ease-out both; }
+.demo[data-state='playing'] .newWord { animation: swap .35s 1.75s cubic-bezier(.2, .9, .3, 1.2) both; }
+.demo[data-state='playing'] .resolved { animation: appear .2s 1.75s ease-out both; }
+
+/* The finished state stays once the demo ends. */
+.demo[data-state='done'] :is(.newWord, .resolved) { opacity: 1; }
+
+@keyframes highlight { from { opacity: 1; clip-path: inset(0 100% 0 0); } 60%, to { opacity: 1; clip-path: inset(0); } }
+@keyframes open { from { opacity: 0; transform: translateY(-.5em) scale(.85); } 60%, to { opacity: 1; transform: none; } }
+@keyframes travel { from { opacity: 0; transform: translate(7.5em, 3.5em); } 25% { opacity: 1; } to { opacity: 1; transform: none; } }
+@keyframes press { 50% { transform: scale(.82); } }
+@keyframes pressed { from { background: transparent; } to { background: #d9f6e5; } }
+@keyframes leave { to { opacity: 0; } }
+@keyframes appear { from { opacity: 0; } to { opacity: 1; } }
+@keyframes swap { from { opacity: 0; transform: scale(2.4); } to { opacity: 1; transform: none; } }
+
+/* Reduced motion: only the finished state, with no movement. */
+@media (prefers-reduced-motion: reduce) {
+  .newWord, .resolved { opacity: 1; }
+}
