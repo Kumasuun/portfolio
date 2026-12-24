@@ -42,11 +42,12 @@ a.nav-link:hover, button.nav-link:hover { background: var(--color-hover); }
 .site-nav[data-home='true'] .nav-link[aria-current]::after { content: none; }
 .menu-button { display: none; }
 .copy-email { position: relative; }
-/* Both labels share the button. "Copied ✓" sits on top, so it never changes the width. */
+/* Both labels share the button. The message sits on top, so it never changes the width. */
 .copy-email button { position: relative; }
 .copy-label, .copy-done { transition: opacity .15s ease-out; }
 .copy-done { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; white-space: nowrap; opacity: 0; }
-.site-nav .copy-long, .footer-top .copy-short { display: none; } /* The header button is only wide enough for "Copied ✓". */
+/* In the header the message is wider than "Contact", so it opens over the button, centred, and nothing in the menu moves. */
+.site-nav .copy-done { inset: 0 auto 0 50%; padding: 0 6px; border-radius: 4px; background: var(--color-hover); transform: translateX(-50%); }
 .copy-email[data-state='copied'] .copy-label { opacity: 0; }
 .copy-email[data-state='copied'] .copy-done { opacity: 1; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -178,11 +179,9 @@ a.project-link::after { content: ''; position: absolute; inset: 0; border-radius
   .nav-underline { display: none; }
   .nav-link { width: 100%; padding: 16px 6px; font-size: 18px; line-height: 24px; text-align: left; }
   .nav-link[aria-current]::after { left: 0; right: auto; top: 18px; bottom: 18px; width: 2px; height: auto; }
-  .site-nav .copy-done { justify-content: flex-start; padding: inherit; }
+  .site-nav .copy-done { inset: 0; justify-content: flex-start; padding: inherit; transform: none; }
   .site-nav .copy-fallback { right: 6px; top: 50%; transform: translateY(-50%); }
   .site-nav .copy-email { display: block; }
-  .site-nav .copy-long { display: inline; }
-  .site-nav .copy-short { display: none; }
   .footer-top .copy-fallback { right: auto; left: 0; }
   .hero { gap: 20px; padding-block: 32px; }
   .positioning { font-size: 18px; line-height: 28px; }

@@ -33,15 +33,16 @@ export function Decision({ id, eyebrow, title, spaced, children }: {
   );
 }
 
-/** `scroll` lets wide diagrams scroll sideways on phones instead of shrinking until unreadable. */
-export function Figure({ image, alt, caption, scroll, sizes = '(max-width: 1099px) 100vw, 1032px' }: {
-  image: ImageName; alt: string; caption?: string; scroll?: boolean; sizes?: string;
+/** `phoneImage` is a stacked version of a wide diagram, for screens where the wide one would be too small to read. */
+export function Figure({ image, phoneImage, alt, caption, sizes = '(max-width: 1099px) 100vw, 1032px' }: {
+  image: ImageName; phoneImage?: ImageName; alt: string; caption?: string; sizes?: string;
 }) {
   const [src, width, height] = images[image];
-  const picture = <Image src={src} alt={alt} width={width} height={height} sizes={sizes} quality={90} />;
+  const [phoneSrc, phoneWidth, phoneHeight] = images[phoneImage ?? image];
   return (
     <figure className="cs-figure">
-      {scroll ? <div className="cs-scroll" tabIndex={0} role="group" aria-label={`${alt} (scrolls sideways)`}>{picture}</div> : picture}
+      <Image className={phoneImage && 'cs-wide-only'} src={src} alt={alt} width={width} height={height} sizes={sizes} quality={90} />
+      {phoneImage && <Image className="cs-phone-only" src={phoneSrc} alt={alt} width={phoneWidth} height={phoneHeight} sizes="100vw" quality={90} />}
       {caption && <figcaption>{caption}</figcaption>}
     </figure>
   );

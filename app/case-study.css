@@ -55,6 +55,7 @@
 /* Images */
 .cs-figure img, .cs-figure video { width: 100%; height: auto; }
 .cs-figure video { border: 1px solid var(--cs-line); border-radius: var(--radius-image); }
+.cs-phone-only { display: none; }
 .cs-figure figcaption { margin-top: 12px; color: var(--cs-text); font-size: 14px; line-height: 20px; }
 
 /* Label and text */
@@ -240,7 +241,7 @@
   .cs-stages { gap: 32px; }
   .cs-stages > li { grid-template-columns: 1fr; gap: 16px; }
   .cs-stage-steps { grid-template-columns: 1fr; gap: 16px; }
-  .cs-scroll { overflow-x: auto; margin-right: calc(var(--gutter) * -1); padding-right: var(--gutter); }
-  .cs-scroll img { width: 720px; max-width: none; }
+  .cs-figure .cs-wide-only { display: none; }
+  .cs-figure .cs-phone-only { display: block; }
   .cs-next-link { font-size: 23px; line-height: 30px; }
 }
