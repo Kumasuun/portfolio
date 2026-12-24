@@ -85,7 +85,7 @@ export function Testamy() {
             </Columns>
           </Decision>
 
-          <Decision id="value" eyebrow="Decision 04" title="Balancing monetisation with candidate trust." divided>
+          <Decision id="value" eyebrow="Decision 04" title="Balancing monetisation with candidate trust." spaced>
             <Outcome value="300" huge>payments in the first month, helped by the ₦1,000 price and a repositioned offer.</Outcome>
             <Columns layout="pair">
               <Figure image="testamy/results-before" alt="Original screen offering results for five dollars with no context" caption="Before: an immediate paid-results prompt." sizes="(max-width: 599px) 100vw, 508px" />

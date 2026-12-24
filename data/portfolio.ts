@@ -26,6 +26,8 @@ export const site = {
   resumeUrl: null as string | null,
   linkedInUrl: 'https://www.linkedin.com/in/kimberly-ukura/',
   behanceUrl: 'https://www.behance.net/kumasuun',
+  // Public profile address, such as https://medium.com/@name. The footer link appears once this is set.
+  mediumUrl: null as string | null,
   availability: 'Open to UX and product design roles, remote or hybrid.',
 };
 
