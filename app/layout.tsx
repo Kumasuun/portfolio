@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
+import { CustomCursor } from '@/components/ui/CustomCursor';
+import { site } from '@/data/portfolio';
 import '@/styles/tokens.css';
 import './globals.css';
 import './case-study.css';
@@ -33,7 +35,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en-GB" data-scroll-behavior="smooth" className={`${spaceGrotesk.variable} ${arrows.variable}`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        {site.customCursor && <CustomCursor />}
+      </body>
     </html>
   );
 }
