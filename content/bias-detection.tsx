@@ -1,4 +1,4 @@
-import { Columns, Decision, Facts, Figure, Labelled, Metrics, Note, Recording, Section } from '@/components/case-study/blocks';
+import { Columns, Decision, Facts, Figure, Labelled, LinedRows, Metrics, Note, Outcome, Reasoning, Recording, Section } from '@/components/case-study/blocks';
 import type { ImageName } from '@/content/images';
 
 const gaps: { image: ImageName; alt: string; title: string; text: string }[] = [
@@ -28,13 +28,13 @@ export function BiasDetection() {
       <section id="overview" className="cs-overview">
         <p className="label">Case study · AI bias detection</p>
         <h1>Designing an AI writing assistant for more inclusive job adverts</h1>
-        <p className="cs-lead is-wide">A tool that flags potentially exclusionary language in job adverts, explains why, and suggests alternatives. I designed and built it, tested it with HR staff, then tested the AI itself against human judgement.</p>
+        <p className="cs-lead is-wide">An AI writing assistant that flags exclusionary wording, explains why and suggests alternatives. I designed and built it, then tested it with HR staff and against human judgement.</p>
         <div className="cs-metrics-block is-lined">
           <Metrics columns={4} items={[
-            { value: '17,741', text: 'UK job adverts cleaned to train the model' },
+            { value: '89%', text: 'false alarms after adding context, down from 98%' },
             { value: '139', text: 'live adverts tested against human reviewers' },
             { value: '8', text: 'HR professionals in usability testing' },
-            { value: '84%', text: 'final-year project grade' },
+            { value: '123', text: 'bias terms across gender, disability, race and socio-economic status' },
           ]} />
         </div>
         <Facts columns={4} lined={false} items={[
@@ -49,13 +49,13 @@ export function BiasDetection() {
       <Section id="challenge" title="Exclusion can begin before a candidate applies" wide>
         <Figure image="bias/journey" scroll alt="A job advert with flagged words leads either to applying, then screening, interview and hiring, or to deciding not to apply. This project acts on the advert." />
         <Columns layout="halves">
-          <Labelled label="The problem">My own experience of the job market made me ask how recruitment wording can discourage candidates before they ever apply. Rather than addressing bias later in hiring, I wanted to support employers at the first point of contact: the job advert.</Labelled>
+          <Labelled label="The problem">My own experience of the job market made me question how wording discourages candidates before they apply. I wanted to help employers at the first point of contact: the advert.</Labelled>
           <Labelled label="My goal">Make inclusive writing easier, without making recruiters feel judged or taking decisions away from them.</Labelled>
         </Columns>
       </Section>
 
       <Section id="gaps" title="What existing tools missed" compact>
-        <p className="cs-body is-gaps">Before designing, I reviewed the research on coded language and analysed tools employers already use: Textio, Applied and Gender Decoder. They catch overt gendered wording well, but in my analysis three gaps stood out.</p>
+        <p className="cs-body is-gaps">I reviewed the research on coded language and analysed Textio, Applied and Gender Decoder. They catch overt gendered wording well, but three gaps stood out.</p>
         <ul className="cs-gaps">
           {gaps.map((gap) => (
             <li key={gap.title}>
@@ -87,64 +87,62 @@ export function BiasDetection() {
       <Section id="decisions" title="Four decisions that shaped the product" compact>
         <div className="cs-decisions is-close">
           <Decision id="context" eyebrow="Decision 01" title="Bias depends on context, not just keywords">
-            <Columns layout="text-visual">
-              <div className="cs-reasoning">
-                <Labelled label="The problem">A dictionary flags a word wherever it appears: “strong” in “strong communication skills”, even “fit” inside “benefits”.</Labelled>
-                <Labelled label="My judgement">Pair dictionary matching with a BERT model that reads surrounding context, as two separate paths, so users always see exactly which words were matched.</Labelled>
-              </div>
-              <Figure image="bias/hybrid" alt="A submitted advert goes to both BERT and the lexicon, and their results combine into one response" sizes="(max-width: 1099px) 100vw, 600px" />
-            </Columns>
             <Figure image="bias/dictionary-vs-bert" scroll alt="The dictionary flags “strong communication skills” and “benefits”. BERT correctly ignores “William H Brown” and “your opt-out will be invalid”, but still misreads “Oriental Food Technical Coordinator”." />
-            <div className="cs-rule">
-              <Columns layout="visual-text">
-                <Figure image="bias/false-alarms" alt="False-alarm rate: BERT 0.89, whole-word dictionary 0.95, deployed dictionary 0.98, TF-IDF–LR 0.99" sizes="(max-width: 1099px) 100vw, 600px" />
-                <div className="cs-stack is-close">
-                  <Labelled label="Outcome">Testing on 139 live adverts showed context helped, but modestly: false alarms fell from <strong>98%</strong> to <strong>89%</strong>. BERT correctly ignored “William H Brown” (a company name) and “your opt-out will be invalid”, but still misread “Oriental Food Technical Coordinator”.</Labelled>
-                  <p className="cs-body is-strong">What it taught me: AI alone won’t fix over-flagging. The interface has to help people judge.</p>
-                </div>
-              </Columns>
-            </div>
+            <Columns layout="pair">
+              <Figure image="bias/hybrid" alt="A submitted advert goes to both BERT and the lexicon, and their results combine into one response" sizes="(max-width: 599px) 100vw, 508px" />
+              <Figure image="bias/false-alarms" alt="False-alarm rate: BERT 0.89, whole-word dictionary 0.95, deployed dictionary 0.98, TF-IDF–LR 0.99" sizes="(max-width: 599px) 100vw, 508px" />
+            </Columns>
+            <Columns layout="text-outcome">
+              <Reasoning
+                problem="A dictionary flags a word wherever it appears: “strong” in “strong communication skills”, even “fit” inside “benefits”."
+                judgement="I paired dictionary matching with a BERT model that reads surrounding context, as two separate paths, so users always see exactly which words were matched."
+              />
+              <Outcome label="Design outcome">Context helped, but modestly: false alarms fell from 98% to 89%.</Outcome>
+            </Columns>
           </Decision>
 
           <Decision id="improvement" eyebrow="Decision 02" title="Encourage improvement, not blame">
-            <Columns layout="halves">
-              <Labelled label="The problem">A list of flagged words can read as an accusation, which makes writers defensive instead of reflective.</Labelled>
-              <Labelled label="My judgement">A Fairness Index shows a bias-free percentage for each category, so detection reads as progress towards inclusion rather than a verdict.</Labelled>
-            </Columns>
             <Figure image="bias/fairness-index" scroll alt="A list of flagged words becomes a Fairness Index with bars for gender inclusivity, equity of opportunity, cultural inclusivity and accessibility. Illustrative layout, not measured scores." />
-            <div className="cs-rule">
-              <Labelled label="Outcome">Testing pushed this further: I changed the score from how biased an advert was to how inclusive it is (Iteration 2, below).</Labelled>
-            </div>
+            <Columns layout="text-outcome">
+              <Reasoning
+                problem="A list of flagged words can read as an accusation, which makes writers defensive instead of reflective."
+                judgement="I used a Fairness Index that shows a bias-free percentage for each category, so detection reads as progress towards inclusion rather than a verdict."
+              />
+              <Outcome label="Design outcome">Testing led me to show how inclusive an advert is, not how biased.</Outcome>
+            </Columns>
           </Decision>
 
           <Decision id="explainable" eyebrow="Decision 03" title="Make every recommendation explainable">
             <Figure image="bias/explained-flag" scroll alt="A flagged term, “Assertive”, labelled with its bias category, a short reason and an inclusive alternative, with accept and dismiss actions" />
-            <Columns layout="thirds">
-              <Labelled label="The problem">People won’t trust or act on a flag they don’t understand.</Labelled>
-              <Labelled label="My judgement">Each flag shows its bias category, a short reason and an inclusive alternative, instead of an unexplained AI decision.</Labelled>
-              <Labelled label="Outcome">In testing, participants stopped to read the explanations rather than skipping past them, and asked for even more context.</Labelled>
+            <Columns layout="text-outcome">
+              <Reasoning
+                problem="People won’t trust or act on a flag they don’t understand."
+                judgement="Each flag shows its bias category, a short reason and an inclusive alternative, instead of an unexplained AI decision."
+              />
+              <Outcome label="Design outcome">In testing, participants stopped to read the explanations, and asked for more context.</Outcome>
             </Columns>
           </Decision>
 
           <Decision id="assistant" eyebrow="Decision 04" title="An assistant, not an authority">
             <Recording poster="bias/walkthrough" alt="The Hire Right prototype on a laptop, showing a history of job adverts with their scores" caption="The interactive high-fidelity prototype." />
-            <Columns layout="thirds">
-              <Labelled label="The problem">Some flagged terms are genuine job requirements. Only the writer knows the role.</Labelled>
-              <Labelled label="My judgement">Every suggestion can be accepted or ignored. Nothing in the advert changes unless the writer chooses it.</Labelled>
-              <Labelled label="Outcome">Keeping people in control proved essential once testing showed how often the AI flags acceptable wording.</Labelled>
+            <Columns layout="text-outcome">
+              <Reasoning
+                problem="Some flagged terms are genuine job requirements. Only the writer knows the role."
+                judgement="Every suggestion can be accepted or ignored. Nothing in the advert changes unless the writer chooses it."
+              />
+              <Outcome label="Design outcome">Keeping the writer in control proved essential.</Outcome>
             </Columns>
           </Decision>
         </div>
       </Section>
 
-      <Section id="feedback" title="What HR users told me">
-        <p className="cs-body is-muted">Eight HR professionals completed the same tasks in observed sessions, then a post-task survey. I grouped their responses into themes.</p>
-        <div className="cs-themes">
-          <Note title="Easy to use" text="Described as “smooth”, “clear” and “easy to navigate”. Observed sessions showed few navigation mistakes." />
-          <Note title="Explanations helped" text="Knowing why a term was flagged helped people learn, not just fix the advert." />
-          <Note title="Too much at once" text="Dense highlighting was hard to take in, and some replacements read awkwardly in the sentence." />
-          <Note title="What they asked for" text="A grouped summary of issues, more rewording options and deeper context for each flag." />
-        </div>
+      <Section id="testing" title="Testing showed AI alone won’t fix over-flagging.">
+        <LinedRows rows={[
+          ['HR users', 'Eight HR professionals found it easy to use. Explanations helped them learn, but dense highlighting was hard to take in.'],
+          ['The AI', 'Against human judgement on 139 live adverts, context cut false alarms from 98% to 89%. Still high: 133 adverts were longer than the model’s 256-token limit.'],
+          ['Users asked for', 'A grouped summary of issues, more rewording options and deeper context for each flag.'],
+          ['Not yet validated', 'Real hiring outcomes. This is an academic prototype, so I make no claims about them.'],
+        ]} />
       </Section>
 
       <Section id="changes" title="What I changed after testing">
@@ -171,7 +169,7 @@ export function BiasDetection() {
       </Section>
 
       <Section id="reflection" title="Reflection: what I’d do differently">
-        <p className="cs-body is-muted">Users’ “too much highlighting” and the AI’s 89% false-alarm rate turned out to be the same problem seen from two sides. Knowing that now, I would:</p>
+        <p className="cs-body is-muted">Knowing that now, I would:</p>
         <div className="cs-reflections">
           <Note emphasis title="Show fewer, higher-confidence flags" text="Put what most likely matters first, so reviewing stays manageable." />
           <Note emphasis title="Lead with a grouped summary" text="Issues by category before individual highlights, as users asked." />

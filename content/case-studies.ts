@@ -48,7 +48,7 @@ export const caseStudies: CaseStudy[] = [
         { id: 'explainable', label: 'Explainable recommendations' },
         { id: 'assistant', label: 'An assistant, not an authority' },
       ] },
-      { id: 'feedback', label: 'What users told me' },
+      { id: 'testing', label: 'What testing showed' },
       { id: 'changes', label: 'What I changed after testing' },
       { id: 'reflection', label: 'Reflection' },
     ],
