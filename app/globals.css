@@ -46,6 +46,7 @@ a.nav-link:hover, button.nav-link:hover { background: var(--color-hover); }
 .copy-email button { position: relative; }
 .copy-label, .copy-done { transition: opacity .15s ease-out; }
 .copy-done { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; white-space: nowrap; opacity: 0; }
+.site-nav .copy-long, .footer-top .copy-short { display: none; } /* The header button is only wide enough for "Copied ✓". */
 .copy-email[data-state='copied'] .copy-label { opacity: 0; }
 .copy-email[data-state='copied'] .copy-done { opacity: 1; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -180,6 +181,8 @@ a.project-link::after { content: ''; position: absolute; inset: 0; border-radius
   .site-nav .copy-done { justify-content: flex-start; padding: inherit; }
   .site-nav .copy-fallback { right: 6px; top: 50%; transform: translateY(-50%); }
   .site-nav .copy-email { display: block; }
+  .site-nav .copy-long { display: inline; }
+  .site-nav .copy-short { display: none; }
   .footer-top .copy-fallback { right: auto; left: 0; }
   .hero { gap: 20px; padding-block: 32px; }
   .positioning { font-size: 18px; line-height: 28px; }
