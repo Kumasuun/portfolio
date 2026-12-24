@@ -22,7 +22,7 @@ export const site = {
   // The line above this one, "Humans first", is in components/sections/Hero.tsx because part of it is underlined.
   positioning: 'I care about building trust so people and AI can work well together.',
   email: 'taciakimberly001@gmail.com',
-  resumeUrl: null as string | null,
+  resumeUrl: '/Kimberly-Ukura-CV.pdf' as string | null,
   linkedInUrl: 'https://www.linkedin.com/in/kimberly-ukura/',
   behanceUrl: 'https://www.behance.net/kumasuun',
   mediumUrl: 'https://medium.com/@KreativeKravings',

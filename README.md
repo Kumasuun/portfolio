@@ -22,8 +22,6 @@ When you replace an image, give the new file a new name and update its path. Bro
 - `app/globals.css` and `app/case-study.css`: layout, including the tablet (below 1100px) and mobile (below 600px) versions.
 - `components/`: the page sections.
 
-## Still needed
-
-- Resume link (`site.resumeUrl`)
+To update the resume, add the new PDF to `public/` and set `resumeUrl` in `data/portfolio.ts`.
 
 Space Grotesk is included in the project under the SIL Open Font License (`app/fonts/OFL.txt`).
