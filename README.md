@@ -25,6 +25,5 @@ When you replace an image, give the new file a new name and update its path. Bro
 ## Still needed
 
 - Resume link (`site.resumeUrl`)
-- Public Medium profile link (`site.mediumUrl`)
 
 Space Grotesk is included in the project under the SIL Open Font License (`app/fonts/OFL.txt`).
