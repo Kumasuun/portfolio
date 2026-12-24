@@ -117,6 +117,6 @@ export const events = [
   { image: '/images/event-women-in-tech-panel-v3.webp', caption: 'Moderating the Women in Tech panel at UoGM', alt: 'Kimberly holding a microphone, seated with a row of panellists' },
   { image: '/images/event-ieee-recognition-2x.webp', caption: 'Receiving IEEE Women in Engineering recognition', alt: 'Kimberly holding a certificate beside the presenter, in front of a stage' },
   { image: '/images/event-natter-prototype-v3.webp', caption: 'Testing a prototype at Natter UX event', alt: 'Kimberly at a laptop, laughing with another attendee during a prototype test' },
-  { image: '/images/event-northern-ux-audience.webp', caption: 'Opening the Northern UX Manchester event', alt: 'Kimberly at a lectern in a green NUX T-shirt, beside a welcome slide, speaking to a seated audience' },
+  { image: '/images/event-northern-ux-audience.webp', caption: 'Hosting the Northern UX Manchester event, which I helped organise', alt: 'Kimberly at a lectern in a green NUX T-shirt, beside a welcome slide, speaking to a seated audience' },
   { image: '/images/event-ieee-ai-v3.webp', caption: 'Volunteering at an IEEE AI event', alt: 'Back of a T-shirt reading “Let’s Shape the Future of AI Together!”' },
 ];
