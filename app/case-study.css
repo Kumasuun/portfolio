@@ -45,7 +45,7 @@
 .cs-metrics, .cs-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 32px; }
 .cs-metrics[data-columns='4'], .cs-facts[data-columns='4'] { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
 .cs-metric-value { margin-bottom: 8px; font-size: 48px; font-weight: 500; line-height: 52px; }
-.cs-metrics .label + .cs-metric-value { margin-top: 8px; }
+.cs-metrics .label + .outcome-number { margin-top: 8px; }
 .cs-facts.is-lined { padding-top: 32px; border-top: 1px solid var(--cs-line); }
 .cs-facts dd { margin-top: 4px; font-size: 15px; line-height: 22px; }
 .cs-facts[data-columns='4'] dd { color: var(--cs-text); }
@@ -75,7 +75,6 @@
 /* Decisions */
 .cs-decisions { display: grid; grid-template-columns: minmax(0, 1fr); gap: 96px; padding-top: 40px; }
 .cs-decisions.is-close { gap: 64px; padding-top: 0; }
-.cs-decisions.is-medium { gap: 80px; }
 .cs-decisions.is-iterations { gap: 80px; padding-top: 0; }
 .cs-decision { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; scroll-margin-top: calc(var(--header-height) + 24px); }
 .cs-decision.is-spaced { padding-top: 48px; }
@@ -84,7 +83,7 @@
 .cs-outcome-value { margin-top: 10px; font-size: 64px; font-weight: 500; line-height: 1; }
 .cs-outcome-text { margin-top: 10px; font-size: 22px; font-weight: 500; line-height: 28px; }
 /* Finished look of the animated numbers. Each part scales from the text baseline, .846em down in Space Grotesk. */
-.outcome-number .cs-outcome-value { position: relative; }
+.outcome-number > p:first-child { position: relative; }
 .outcome-before, .outcome-arrow, .outcome-part { display: inline-block; line-height: 1; }
 .outcome-before, .outcome-arrow { margin-right: .28em; color: var(--color-muted); font-size: .6em; }
 .outcome-arrow { margin-right: .45em; } /* Room for the next number to squash wide without touching the arrow. */
@@ -94,6 +93,11 @@
 .outcome-number + .cs-outcome-statement { margin-top: 24px; }
 .cs-outcome-statement { margin-top: 10px; font-size: 30px; font-weight: 500; line-height: 36px; }
 .cs-rule { padding-top: 20px; border-top: 2px solid var(--color-ink); }
+
+/* Highlighter on a key phrase, as on the home page */
+.cs-highlight { background: linear-gradient(#efe09a, #efe09a) no-repeat 0 82% / 0% 42%; transition: background-size .7s ease-out; }
+.cs-highlight[data-seen='true'] { background-size: 100% 42%; }
+@media (prefers-reduced-motion: reduce), (scripting: none) { .cs-highlight { background-size: 100% 42%; } }
 
 /* Side by side */
 .cs-columns { display: grid; gap: 48px; }
@@ -115,8 +119,17 @@
 .cs-themes p, .cs-reflections p { margin-top: 8px; font-size: 15px; line-height: 24px; }
 
 /* Heineken: flow, evidence, responsibilities, showcase */
-#challenge:has(.cs-flow), #oversight { gap: 56px; }
-#challenge:has(.cs-flow) .cs-section-lead, #oversight .cs-section-lead { margin-top: -40px; }
+/* One rhythm for the page: 144px between sections, 96px between decisions, 48px around a visual, 24px from a title to its text. */
+@media (min-width: 600px) {
+  .cs-overview:has(+ .is-compact) { padding-bottom: 72px; }
+  #challenge:has(.cs-flow), #oversight, #experience:has(.showcase) { gap: 48px; }
+  #challenge:has(.cs-flow) .cs-section-lead, #oversight .cs-section-lead, #experience:has(.showcase) .cs-intro { margin-top: -24px; }
+  .cs-decisions.is-roomy { padding-top: 24px; }
+  .cs-decisions.is-roomy .cs-decision { gap: 48px; }
+  .cs-decisions.is-roomy header { margin-bottom: -16px; }
+  .cs-decisions.is-roomy .is-steps { margin-top: -16px; }
+  .showcase + .cs-figure { margin-top: 24px; }
+}
 #challenge .cs-section-lead { max-width: none; }
 #oversight .cs-section-lead { max-width: 760px; }
 .cs-flow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 66px; }
@@ -127,9 +140,8 @@
 .cs-flow .is-focus p { font-weight: 500; }
 .cs-details { display: grid; gap: 28px; padding-top: 40px; border-top: 1px solid var(--cs-line); }
 .cs-row .cs-goal { font-size: 20px; font-weight: 500; line-height: 28px; }
-.cs-visual-group { display: grid; gap: 12px; }
-.cs-visual-group > .is-pair { margin-bottom: 4px; }
-.cs-question { display: grid; gap: 12px; align-content: start; }
+.cs-visual-group { display: grid; gap: 24px; }
+.cs-question { display: grid; gap: 16px; align-content: start; }
 .cs-question h4 { font-size: 20px; font-weight: 500; line-height: 26px; }
 .cs-evidence { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 4px; padding-top: 16px; border-top: 1px solid var(--cs-line); }
 .cs-evidence dd { margin: 6px 0 0; font-size: 17px; font-weight: 500; line-height: 26px; }

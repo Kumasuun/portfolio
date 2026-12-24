@@ -7,6 +7,8 @@ export type OutcomeNumberProps = {
   before?: string;
   after: string;
   motion: 'drop' | 'sink' | 'jump' | 'nudge' | 'settle';
+  /** For the row of figures at the top of a page, which have their own size. */
+  metric?: boolean;
   /** The caption under the number. */
   children: ReactNode;
 };
@@ -51,11 +53,13 @@ const MOTIONS: Record<OutcomeNumberProps['motion'], {
     ],
   },
   nudge: {
-    start: 760, duration: 380,
+    // A short drop with a small squash: easy to see, but calmer than `drop`, for modest results.
+    start: 700, duration: 700,
     frames: [
-      { offset: 0, transform: 'translateY(-10px)', easing: EASE_OUT },
-      { offset: 0.7, transform: 'translateY(1px)', easing: 'ease-in-out' },
-      { offset: 1, transform: 'translateY(0)' },
+      { offset: 0, transform: 'translateY(-.75em) scale(.96, 1.08)', easing: FALL },
+      { offset: 0.45, transform: 'translateY(0) scale(1.12, .82)', easing: EASE_OUT },
+      { offset: 0.75, transform: 'translateY(0) scale(.98, 1.04)', easing: 'ease-in-out' },
+      { offset: 1, transform: 'translateY(0) scale(1, 1)' },
     ],
   },
   settle: {
@@ -75,7 +79,7 @@ const MOTIONS: Record<OutcomeNumberProps['motion'], {
  * The page is sent with the finished number, so it reads correctly without JavaScript,
  * in print, and with reduced motion. The animation only plays on top of it.
  */
-export function OutcomeNumber({ before, after, motion, children }: OutcomeNumberProps) {
+export function OutcomeNumber({ before, after, motion, metric, children }: OutcomeNumberProps) {
   const number = useRef<HTMLParagraphElement>(null);
   const caption = useRef<HTMLParagraphElement>(null);
   const byDigit = motion === 'jump' || motion === 'settle';
@@ -122,12 +126,28 @@ export function OutcomeNumber({ before, after, motion, children }: OutcomeNumber
       ], 260, start + (parts.length - 1) * stagger + duration * lands);
     }
 
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      observer.disconnect();
+    let timer: ReturnType<typeof setTimeout>;
+    const play = () => {
+      stopWatching();
       animations.forEach((animation) => animation.play());
-    }, { threshold: 0.8, rootMargin: '0px 0px -25% 0px' }); // Not until it is clear of the bottom quarter of the screen.
-    observer.observe(value);
+    };
+    // Play once the number is clear of the bottom quarter of the screen...
+    const reached = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && !metric) play();
+    }, { threshold: 0.8, rootMargin: '0px 0px -25% 0px' });
+    // ...or after a moment, if the reader stops with it lower down. Figures at the top
+    // of the page are on screen straight away, so they only wait for the page to fade in.
+    const visible = new IntersectionObserver(([entry]) => {
+      clearTimeout(timer);
+      if (entry.isIntersecting) timer = setTimeout(play, metric ? 350 : 1200);
+    }, { threshold: 0.8 });
+    function stopWatching() {
+      clearTimeout(timer);
+      reached.disconnect();
+      visible.disconnect();
+    }
+    reached.observe(value);
+    visible.observe(value);
 
     // Pointing at the result plays it again.
     const result = value.parentElement!;
@@ -143,23 +163,23 @@ export function OutcomeNumber({ before, after, motion, children }: OutcomeNumber
     window.addEventListener('beforeprint', finish);
 
     return () => {
-      observer.disconnect();
+      stopWatching();
       result.removeEventListener('pointerenter', replay);
       window.removeEventListener('beforeprint', finish);
       animations.forEach((animation) => animation.cancel());
     };
-  }, [motion, before, after]);
+  }, [motion, before, after, metric]);
 
   return (
     <div className="outcome-number">
-      <p ref={number} className="cs-outcome-value">
+      <p ref={number} className={metric ? 'cs-metric-value' : 'cs-outcome-value'}>
         <span className="visually-hidden">{before ? `${before} to ${after}` : after}</span>
         <span aria-hidden="true">
           {before && <><span className="outcome-before">{before}</span><span className="outcome-arrow">→</span></>}
           {(byDigit ? [...after] : [after]).map((part, index) => <span key={index} className="outcome-part">{part}</span>)}
         </span>
       </p>
-      <p ref={caption} className="cs-outcome-text">{children}</p>
+      <p ref={caption} className={metric ? 'cs-small' : 'cs-outcome-text'}>{children}</p>
     </div>
   );
 }
