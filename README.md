@@ -23,5 +23,6 @@ Then open http://localhost:3000. Before publishing, run `npm run lint`, `npm run
 ## Still needed
 
 - Resume link (`site.resumeUrl`)
+- Public Medium profile link (`site.mediumUrl`)
 
 Space Grotesk is included in the project under the SIL Open Font License (`app/fonts/OFL.txt`).

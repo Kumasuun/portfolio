@@ -18,11 +18,11 @@ export function Section({ id, title, intro, lead, compact, wide, children }: {
   );
 }
 
-export function Decision({ id, eyebrow, title, divided, children }: {
-  id?: string; eyebrow: string; title: string; divided?: boolean; children: ReactNode;
+export function Decision({ id, eyebrow, title, spaced, children }: {
+  id?: string; eyebrow: string; title: string; spaced?: boolean; children: ReactNode;
 }) {
   return (
-    <article id={id} className={divided ? 'cs-decision is-divided' : 'cs-decision'}>
+    <article id={id} className={spaced ? 'cs-decision is-spaced' : 'cs-decision'}>
       <header>
         <p className="label">{eyebrow}</p>
         <h3>{title}</h3>

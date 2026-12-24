@@ -78,7 +78,7 @@
 .cs-decisions.is-medium { gap: 80px; }
 .cs-decisions.is-iterations { gap: 80px; padding-top: 0; }
 .cs-decision { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; scroll-margin-top: calc(var(--header-height) + 24px); }
-.cs-decision.is-divided { padding-top: 48px; border-top: 1px solid var(--color-ink); }
+.cs-decision.is-spaced { padding-top: 48px; }
 .cs-decision h3 { max-width: 670px; margin-top: 16px; font-size: 28px; font-weight: 500; line-height: 34px; }
 .cs-outcome { align-self: start; padding-top: 20px; border-top: 2px solid var(--color-ink); }
 .cs-outcome-value { margin-top: 10px; font-size: 64px; font-weight: 500; line-height: 1; }
